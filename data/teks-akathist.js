@@ -448,7 +448,7 @@ Datanglah, dan ijinkanlah kami mencicipi sukacita dari pencurahanMu
 Datanglah, dan berikanlah sukacita pada kami dengan karuniaMu
 Datanglah, Matahari abadi yang tak kunjung terbenam, jadilah pengungsian kami
 ${REF}`),
- {judul:'Kontakion 2', blok:[U(`Dalam keserupaan lidah-lidah api, dalam terang serta angin yang bergemuruh dan sukacita tak terperi, Sang Roh Kudus turun atas para Rasul. Para nelayan dibungkus dengan api yang menyala-nyala pergi dan memanggil seluruh dunia bagi Gereja Kristus. Dengan sukacita walaupun harus melalui kesukaran baik di darat maupun dilautan, mereka tidak takut bahaya maut. Dan kidung kudus mereka tersiar keseluruh dunia: Alleluia!\nYa Baginda yang terberkati, turun seperti hujan indah [perlu dicocokkan dengan PDF]; kepadaMu kami bersyukur, Ya Allah Sang Roh Kudus.`)]},
+ {judul:'Kontakion 2', blok:[U(`Dalam keserupaan lidah-lidah api, dalam terang serta angin yang bergemuruh dan sukacita tak terperi, Sang Roh Kudus turun atas para Rasul. Para nelayan dibungkus dengan api yang menyala-nyala pergi dan memanggil seluruh dunia bagi Gereja Kristus. Dengan sukacita walaupun harus melalui kesukaran baik di darat maupun dilautan, mereka tidak takut bahaya maut. Dan kidung kudus mereka tersiar keseluruh dunia: Alleluia!`)]},
  {judul:'Ikos 2', blok:[U(`Datanglah, pengudus dan pelindung Gereja
 Datanglah, dan jadikanlah kami sehati dan sejiwa, kami umatMu
 Datanglah, dan kobarkanlah semangat doa kami yang membeku dan tumpul
@@ -507,12 +507,13 @@ ${REF}`),
  ...KI(8, 'Selamatkanlah kami Ya Bapa Surgawi, kami yang malang dan tak tertolong ini, buta secara rohani dan telanjang. Berikanlah kepada kami kemuliaanMu, bersihkanlah kami dengan api, tutupilah segala kerendahan kami dengan jubah suci, urapilah mata kami dengan minyak urapanMu. Kiranya rahmat dari Sang Roh Kudus turun atas kami untuk menyucikan kami dari segala kenajisan dan kegelapan jiwa kami, bangkitkanlah kami agar kami dapat bernyanyi: Alleluia',
 `Kenikmatan duniawi runtuh bagaikan menara Babel, segala usaha manusia adalah kemalangan dan sia-sia. Adalah layak bagi kami kalau Engkau menghukum kami dan membuat kami melihat semua dosa, kejatuhan dan kelemahan serta ketidaklayakan kami. Kami tidak dapat melakukan suatu apapun tanpa Engkau, kami menaruh pengharapan keselamatan kami dalam rahmat belas kasihanMu. Oleh sebab itu datanglah kepada kami Engkau yang satu-satunya pemulih dari hidup kami:
 Datanglah, serta nyatakanlah jalanMu kepada kami
-Datanglah, serta terangilah [perlu dicocokkan dengan PDF] awal kami yang fana hingga akhir kehidupan
+Datanglah, serta terangilah bagi kami penyertaanMu di akhir kehidupan kami
+Datanglah, dan berkatilah semua awal kami yang baik
 Datanglah, dan tolonglah kami dalam setiap perbuatan baik yang kami lakukan
 Datanglah, dan terangilah pikiran kami disaat kami menjadi ragu
 Datanglah, dan berikanlah pertobatan sehingga kami menjauhi dosa dunia
 ${REF}`),
- {judul:'Kontakion 9', blok:[U('[Awal kalimat pada PDF tidak terbaca; perlu dicocokkan dengan PDF] ...menganugerahkan Putera... yang suci dan mulia. Oleh karenanya semua makhluk, yang telah ditebus kedalam kemuliaan kemerdekaan dari anak-anak Allah, bernyanyi kepada Sang Bapa, Sang Putera Penebus dan Sang Roh Pengudus: Alleluia')]},
+ {judul:'Kontakion 9', blok:[U('Allah begitu mengasihi dunia ini sehingga Ia menganugerahkan Putera TunggalNya untuk menjadi manusia dari Sang Perawan Maria oleh kuasa dari Sang Roh Kudus dan walaupun Ia adalah Khalik semesta alam, Ia menderita disalibkan dan merentangkan tanganNya, dan menebus dunia melalui DarahNya yang suci dan mulia. Oleh karenanya semua mahkluk, yang telah ditebus kedalam kemuliaan kemerdekaan dari anak-anak Allah, bernyanyi kepada Sang Bapa, Sang Putera Penebus dan Sang Roh Pengudus: Alleluia yang suci dan mulia. Oleh karenanya semua makhluk, yang telah ditebus kedalam kemuliaan kemerdekaan dari anak-anak Allah, bernyanyi kepada Sang Bapa, Sang Putera Penebus dan Sang Roh Pengudus: Alleluia')]},
  {judul:'Ikos 9', blok:[U(`Sang Roh Pemberi hidup, turun atas Kristus di sungai Yordan dalam rupa seekor merpati, Engkau juga yang telah turun atasku pada pembaptisanku. Tetapi kegelapan dari dosaku telah mengotori kebaikanMu. Oleh sebab itu sebagaimana pengembara yang tersesat siang dan malam merindukan kebebasan, aku merindukan terangMu, Engkau yang terberkati, sehingga aku tidak menjadi binasa.
 Datanglah, kepadaku yang telah dimeteraikan dengan NamaMu yang Ajaib
 Datanglah, bebaskanlah nuraniku yang tersiksa yang terbakar bagai api
@@ -543,7 +544,7 @@ Datanglah, sebab didalam Engkau ada kepenuhan keAllahan
 Datanglah, serta lukiskanlah dijiwa kami, wajahMu yang terang gemilang
 ${REF}`),
  ...KI(12, 'Ya Engkau yang adalah Aliran Sungai yang tak kunjung kering, Sang Roh Kudus pengampun dosa-dosa kami, terimalah doa permohonan anak-anakMu diseluruh dunia, semua kami, umatMu, yang sering tidak percaya, memberontak terhadap kasihMu. Pimpinlah kami semua kepada Kerajaan yang terberkati dari Sang Tritunggal Mahakudus; sehingga musuh terakhir, maut boleh tunduk kepadaMu, dan dunia ini boleh disucikan dan dipulihkan dengan apiMu, bolehlah kami semua mengidung: Alleluia',
-`Dan aku melihat didalam roh kota yang kudus, Yerusalem yang baru, turun dari sorga, dari Allah, yang berhias bagaikan pengantin perempuan yang berdandan bagi suaminya [perlu dicocokkan dengan PDF]. Aku mendengar kidung para orang benar didalam perjamuan Anak Domba Allah, suara dari para malaikat; serta kesakitan, kesedihan dan keluh kesah telah dihilangkan untuk selamanya. Raja surgawi, Sang Roh Kudus, melalui tujuh karuniaMu mampukanlah kami untuk turut serta ambil bagian didalam pesta yang tak kunjung henti, mereka yang berseru kepadaMu:
+`Dan aku melihat didalam roh kota yang kudus, Yerusalem yang baru, turun dari sorga, dari Allah, yang berhias bagaikan pengantin perempuan yang berdandan terang bagaikan matahari untuk mempelainya dengan sukacita yang agung. Aku mendengar kidung para orang benar didalam perjamuan Anak Domba Allah, suara dari para malaikat; serta kesakitan, kesedihan dan keluh kesah telah dihilangkan untuk selamanya. Raja surgawi, Sang Roh Kudus, melalui tujuh karuniaMu mampukanlah kami untuk turut serta ambil bagian didalam pesta yang tak kunjung henti, mereka yang berseru kepadaMu:
 Datanglah, Yang Terberkati, bangkitkan dalam kami kehausan akan Hidup Kekal
 Datanglah, tanamkan dalam jiwa kami hikmat akan dunia sejati yang akan datang
 Datanglah, dan nyatakanlah kepada kami sukacita akan kerajaan yang akan datang
