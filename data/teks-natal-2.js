@@ -1,7 +1,7 @@
 /* Masa Natal GOI — Bagian 6: Senja Agung Malam Natal & Sembahyang Raja (Jam 1, 3, 6, 9).
    Teks penuh sesuai PDF GOI, dipublikasikan dengan izin.
    Tanda catatan kaki dan kerusakan pindai pada Mazmur dibersihkan; isi tidak diubah.
-   Bacaan Perjanjian Baru dibaca inline (PBTB2); Perjanjian Lama berupa rujukan + catatan. */
+   Bacaan Perjanjian Baru dibaca inline (Alkitab); Perjanjian Lama berupa rujukan + catatan. */
 const TEKS_NATAL_2 = (() => {
 const U = t => ({peran:'Umat', teks:t});
 const P = t => ({peran:'Presbiter', teks:t});
@@ -13,7 +13,7 @@ const SEK = 'Sekarang dan selalu, serta sepanjang segala abad. Amin.';
 const TN = (typeof TEKS_NATAL !== 'undefined') ? TEKS_NATAL : {};
 const TROP_L = TN.TROP_L || `Melalui kelahiran-Mu, ya Kristus, Allah kami, terang pengetahuan-Mu telah menyinari dunia! Dan oleh sebuah bintang, mereka yang menyembah bintang, diajarkan untuk menyembah-Mu, Sang Surya Kebenaran, dan mengenal Engkau, Sang Timur dari tempat tinggi. Ya Tuhan, kemuliaan bagi-Mu!`;
 const KONT_L = TN.KONT_L || `Hari ini Sang Perawan memberi kelahiran secara nyata kepada Yang Tak Kelihatan, dan bumi mempersembahkan sebuah gua bagi Yang Tak Terhampiri. Para malaikat dan para gembala memuliakan Dia; Orang Majus berjalan bersama sebuah bintang, karena Anak yang baru lahir demi kita, Allah yang kekal.`;
-const CAT_PL = 'Teks Perjanjian Lama dibacakan dari Alkitab yang dipakai paroki (PBTB2 memuat Perjanjian Baru); rujukan lengkap tertera di atas.';
+const CAT_PL = 'Teks Perjanjian Lama dibacakan dari Alkitab yang dipakai paroki (Alkitab memuat Perjanjian Baru); rujukan lengkap tertera di atas.';
 
 const marilah = (t) => [
  U(`Marilah kita menyembah dan bersujud kepada Raja dan Allah kita. (${t})`),
@@ -32,7 +32,7 @@ const trisagionDoa = () => ({judul:'Doa Trisagion', blok:[
 ]});
 const epistel = (label, ref) => [
  {judul:'Pembacaan Surat Rasuliah', blok:[D('Hikmat!'), B(`Pembacaan diambil dari Surat ${label}.`), D('Mari kita memperhatikan!')]},
- {judul:`Teks Surat — ${label} (PBTB2)`, bacaan:{ref, label}}
+ {judul:`Teks Surat — ${label} (Alkitab)`, bacaan:{ref, label}}
 ];
 const injil = (label, ref, ayat) => [
  {judul:'Pembacaan Injil Suci', blok:[
@@ -40,8 +40,8 @@ const injil = (label, ref, ayat) => [
   P('Damai sejahtera bagi semua.'), U('Dan bagi rohmu juga.'),
   D(`Pembacaan dari Injil Suci menurut ${label}.`),
   P('Mari kita memperhatikan.'), U('Kemuliaan bagi-Mu ya Tuhan, kemuliaan bagi-Mu.'),
-  R('Diakon/Pemimpin langsung membaca; teks PBTB2 pada kartu berikut.')]},
- {judul:`Teks Injil — ${label} (PBTB2)`, bacaan:{ref, label}},
+  R('Diakon/Pemimpin langsung membaca; teks Alkitab pada kartu berikut.')]},
+ {judul:`Teks Injil — ${label} (Alkitab)`, bacaan:{ref, label}},
  {judul:'Sesudah Injil', blok:[U('Kemuliaan bagi-Mu ya Tuhan, kemuliaan bagi-Mu.'), B(ayat)]}
 ];
 const pl = (label) => ({judul:'Bacaan Perjanjian Lama', blok:[D('Hikmat!'), B(`Bacaan dari nubuatan ${label}.`), D('Mari kita memperhatikan!'), R(CAT_PL)]});
@@ -166,7 +166,7 @@ trisagionDoa(),
  U('Mintalah kepada-Ku, maka bangsa-bangsa akan Kuberikan kepadamu menjadi milik pusakamu, dan ujung bumi menjadi kepunyaanmu.')
 ]},
 {judul:'Pembacaan Surat Rasuliah', blok:[P('Hikmat.'), B('Pembacaan: Ibrani 1:1-12.')]},
-{judul:'Teks Surat — Ibrani 1:1-12 (PBTB2)', bacaan:{ref:'HEB 1:1-1:12', label:'Ibrani 1:1-12'}},
+{judul:'Teks Surat — Ibrani 1:1-12 (Alkitab)', bacaan:{ref:'HEB 1:1-1:12', label:'Ibrani 1:1-12'}},
 {judul:'Irama 8 — menjelang Injil', blok:[
  P('TUHAN berkata kepada Tuanku: "Duduklah di sebelah kanan-Ku, sampai Kubuat musuh-musuhmu menjadi tumpuan kakimu."'),
  U('Tuhan akan mengirimkan kepadaMu tongkat kekuatan dari Zion; dari rahim sebelum bintang fajar Aku diperanakkan.')
@@ -176,9 +176,9 @@ trisagionDoa(),
  U('Dan bagi rohmu juga.'),
  P('Pembacaan diambil dari Injil Lukas 2:1-20. Mari memperhatikan.'),
  U('Kemuliaan bagiMu ya Tuhan, kemuliaan bagiMu.'),
- R('Presbiter langsung membaca; teks PBTB2 pada kartu berikut.')
+ R('Presbiter langsung membaca; teks Alkitab pada kartu berikut.')
 ]},
-{judul:'Teks Injil — Lukas 2:1-20 (PBTB2)', bacaan:{ref:'LUK 2:1-2:20', label:'Lukas 2:1-20'}},
+{judul:'Teks Injil — Lukas 2:1-20 (Alkitab)', bacaan:{ref:'LUK 2:1-2:20', label:'Lukas 2:1-20'}},
 {judul:'Sesudah Injil dan Kelanjutan Ibadah', blok:[
  U('Kemuliaan bagiMu ya Tuhan, kemuliaan bagiMu.'),
  R('Dilanjutkan ke Liturgi Suci Js. Basilius Agung (tersedia pada menu Liturgi & Ibadah di situs ini). Sesudah Liturgi Basilius Agung, langsung Troparion dan Kontakion Perayaan, atau Litia dan Artoklasia; Purna Bujana Agung Natal tersedia pada kelompok Masa Natal.')
