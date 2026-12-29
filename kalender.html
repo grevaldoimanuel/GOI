@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalender Gereja — GOI</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="nav"></div>
+<main>
+ <div class="kartu">
+  <h2>Kalender Gereja (Julian)</h2>
+  <div class="baris">
+   <button id="prev">&larr; Bulan sebelumnya</button>
+   <b id="label"></b>
+   <button id="next">Bulan berikutnya &rarr;</button>
+  </div>
+  <div class="grid-kal" id="grid"></div>
+  <div class="catatan">Klik tanggal untuk membuka bacaan, kidung, dan peringatan hari itu. Kotak merah: hari raya; kotak hijau: hari puasa.</div>
+ </div>
+</main>
+<div id="footer"></div>
+<script src="assets/app.js"></script>
+<script>
+document.getElementById('nav').innerHTML = GOI.nav('kalender.html');
+document.getElementById('footer').innerHTML = GOI.footer;
+let cur = new Date(); cur.setDate(1);
+const pad = n => String(n).padStart(2,'0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+async function gambar() {
+  const y = cur.getFullYear(), m = cur.getMonth();
+  document.getElementById('label').textContent = GOI.BULAN[m] + ' ' + y;
+  const start = iso(new Date(y, m, 1)), end = iso(new Date(y, m+1, 0));
+  const grid = document.getElementById('grid');
+  grid.innerHTML = GOI.HARI.map(h => `<div class="kepala">${h.slice(0,3)}</div>`).join('') + '<div class="muat" style="grid-column:1/-1">Memuat…</div>';
+  try {
+    const days = await GOI.api('/calendar/range', {start, end, system:GOI.SYS, jurisdiction:GOI.JUR, lang:'en', text_relevance:false});
+    const kosong = new Date(y, m, 1).getDay();
+    let html = GOI.HARI.map(h => `<div class="kepala">${h.slice(0,3)}</div>`).join('');
+    for (let i = 0; i < kosong; i++) html += '<div></div>';
+    const ini = GOI.todayISO();
+    for (const d of days) {
+      const raya = d.rank === 'great' || d.rank === 'pillar';
+      const puasa = d.fast && d.fast !== 'none';
+      const cls = 'sel' + (raya ? ' raya' : puasa ? ' puasa' : '') + (d.date === ini ? ' ini' : '');
+      html += `<div class="${cls}" onclick="location.href='index.html?date=${d.date}'" title="${GOI.esc(d.title || '')}">
+        <div class="tgl">${+d.date.slice(8)}</div><div>${GOI.esc((d.title || '').slice(0, 40))}</div></div>`;
+    }
+    grid.innerHTML = html;
+  } catch (e) { grid.innerHTML = '<div class="muat" style="grid-column:1/-1">Gagal memuat kalender.</div>'; }
+}
+document.getElementById('prev').onclick = () => { cur.setMonth(cur.getMonth()-1); gambar(); };
+document.getElementById('next').onclick = () => { cur.setMonth(cur.getMonth()+1); gambar(); };
+gambar();
+</script>
+</body>
+</html>
