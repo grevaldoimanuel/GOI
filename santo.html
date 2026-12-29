@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orang Kudus — GOI</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="nav"></div>
+<main><div id="isi"><p class="muat">Memuat…</p></div></main>
+<div id="footer"></div>
+<script src="data/terjemahan-id.js"></script>
+<script src="assets/app.js"></script>
+<script>
+document.getElementById('nav').innerHTML = GOI.nav('');
+document.getElementById('footer').innerHTML = GOI.footer;
+(async () => {
+  const slug = GOI.qs('slug');
+  const isi = document.getElementById('isi');
+  if (!slug) { isi.innerHTML = '<p>Pilih orang kudus dari Beranda atau Kalender.</p>'; return; }
+  try {
+    const st = await GOI.api('/saints/' + slug, {lang:'en'});
+    const T = (TERJ.saints && TERJ.saints[slug]) || {};
+    const nama = T.name || st.name;
+    const tgl = (st.commemorations || []).map(c => `${c.day}/${c.month} (kalender gereja)`).join(', ');
+    isi.innerHTML = `<div class="kartu"><h2>${GOI.esc(nama)}</h2>
+      ${st.rank_label ? `<span class="lencana">${GOI.esc(st.rank_label)}</span>` : ''}
+      ${st.icon_url ? `<p><img src="${st.icon_url}" alt="" style="max-width:220px;border-radius:8px"></p>` : ''}
+      <div class="teks"><b>Peringatan:</b> ${GOI.esc(tgl)}</div>
+      ${T.ringkasan ? '<h3>Sinaksarion (Indonesia)</h3>' + GOI.md(T.ringkasan) : ''}
+      ${st.life ? '<h3>Riwayat (bahasa Inggris)</h3>' + GOI.md(st.life) : ''}
+      ${st.troparion ? '<h3>Troparion</h3><div class="teks">' + GOI.esc(st.troparion) + '</div>' : ''}
+      ${st.kontakion ? '<h3>Kontakion</h3><div class="teks">' + GOI.esc(st.kontakion) + '</div>' : ''}
+      <p><a class="tombol" target="_blank" rel="noopener" href="https://www.google.com/search?q=site%3Agerejaorthodox.id+${encodeURIComponent(nama)}">Cari sinaksarion Indonesia di gerejaorthodox.id</a></p>
+      ${st.source ? `<div class="inggris">Sumber: ${GOI.esc(st.source.title)}</div>` : ''}</div>`;
+  } catch (e) { isi.innerHTML = '<p class="muat">Data orang kudus tidak ditemukan.</p>'; }
+})();
+</script>
+</body>
+</html>
