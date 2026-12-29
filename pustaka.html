@@ -47,7 +47,7 @@ async function buka() {
       for (const h of (s.hymns || [])) b += `<h3>${GOI.esc(h.title || h.kind)}${h.tone ? ' (Irama ' + h.tone + ')' : ''}</h3><div class="teks">${GOI.esc(h.body)}</div>`;
       for (const r of (s.readings || [])) {
         const ref = GOI.refID(r);
-        b += `<h3>${GOI.esc(r.type)}</h3><div class="teks"><b>${GOI.esc(ref)}</b></div><a class="tombol" target="_blank" rel="noopener" href="${GOI.sabda(ref)}">Baca teks Indonesia (SABDA)</a>`;
+         b += `<h3>${GOI.esc(r.type)}</h3><div class="teks"><b>${GOI.esc(ref)}</b> <span class="lencana">PBTB2</span></div>` + GOI.bacaanHTML(r.canonical_range);
         if (r.verses && r.verses.length) b += `<details><summary>Teks Inggris</summary><div class="teks">${GOI.esc(r.verses.map(v => v.text).join(' '))}</div></details>`;
       }
       out.push(b + '</div>');
