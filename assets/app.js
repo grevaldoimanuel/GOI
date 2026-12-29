@@ -150,8 +150,8 @@ const GOI = (() => {
     const ref = refID(r);
     const jenis = r.type === 'epistle' ? 'Pembacaan Surat Rasuliah' : r.type === 'gospel' ? 'Pembacaan Injil Suci' : r.type;
     return `<h3>${jenis}${r.set ? ' (set ' + r.set + ')' : ''}</h3>
-      <div class="teks"><b>${esc(ref)}</b>${r.description ? '<br><span class="rubrik">' + esc(r.description) + '</span>' : ''}</div>
-      <a class="tombol" target="_blank" rel="noopener" href="${sabda(ref)}">Baca teks Indonesia (Alkitab SABDA)</a>`;
+      <div class="teks"><b>${esc(ref)}</b> <span class="lencana">PBTB2</span>${r.description ? '<br><span class="rubrik">' + esc(r.description) + '</span>' : ''}</div>
+      ${bacaanHTML(r.canonical_range)}`;
   }
   
   function renderReadings(mount, readings, type) {
@@ -208,6 +208,7 @@ const GOI = (() => {
         parts.push(`<div class="kartu"><h2>Prokimenon</h2>${pro ? `<div class="teks">${esc(pro)}</div>` : '<div class="rubrik">Prokimenon hari biasa mengikuti buku Oktoechos; lihat PDF buku ibadah.</div>'}</div>`);
         continue;
       }
+      if (p.bacaan) { parts.push(`<div class="kartu"><h2>${esc(p.judul || 'Pembacaan Kitab Suci')}</h2><div class="teks"><b>${esc(p.bacaan.label || '')}</b> <span class="lencana">PBTB2</span></div>${bacaanHTML(p.bacaan.ref)}</div>`); continue; }
       if (p.slot === 'epistle' || p.slot === 'gospel') { parts.push(`<div class="kartu"><h2>${p.slot === 'epistle' ? 'Pembacaan Surat Rasuliah' : 'Pembacaan Injil Suci'}</h2><div id="slot-${p.slot}"></div></div>`); continue; }
       parts.push(`<div class="kartu">${p.judul ? '<h2>' + esc(p.judul) + '</h2>' : ''}${lineHTML(p)}</div>`);
     }
@@ -238,5 +239,6 @@ const GOI = (() => {
   const footer = `<footer>Teks liturgi Indonesia: terjemahan Archimandrit Romo Daniel B.D. Byantoro, sebagaimana diterbitkan <a href="https://gerejaorthodox.id/" target="_blank" rel="noopener">gerejaorthodox.id</a>.
   Data harian: <a href="https://orthodoxatlas.org/" target="_blank" rel="noopener">Orthodox Atlas API</a> (sumber: Ponomar Project, Orthocal, OrthodoxWiki). Teks Alkitab Indonesia: <a href="https://alkitab.sabda.org/" target="_blank" rel="noopener">Alkitab SABDA</a>.</footer>`;
 
-  return {api, todayISO, fmt, qs, esc, md, refID, sabda, getDay, getHymns, getReadings, headerDay, renderHymns, renderReadings, renderSaints, renderService, hymnCard, readingCard, nav, footer, HARI, BULAN, PUASA, MUSIM, SYS, JUR};
+  return {api, todayISO, fmt, qs, esc, md, refID, teksPerikop, bacaanHTML, getDay, getHymns, getReadings, headerDay, renderHymns, renderReadings, renderSaints, renderService, hymnCard, readingCard, nav, footer, HARI, BULAN, PUASA, MUSIM, SYS, JUR};
+  
 })();
