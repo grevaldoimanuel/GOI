@@ -12,23 +12,38 @@
   <h2>Liturgi & Ibadah</h2>
   <div class="baris">
    <select id="ibadah">
-    <option value="krisostomos">Liturgi Suci Js. Yohanes Krisostomos (Minggu/harian)</option>
-    <option value="basilius">Liturgi Suci Js. Basilius Agung</option>
-    <option value="tipika">Tata Ibadah Tipika</option>
-    <option value="paraklisis">Paraklisis Singkat kepada Theotokos</option>
-    <option value="akathist">Akathist</option>
+    <optgroup label="Liturgi Suci">
+     <option value="krisostomos">Liturgi Suci Js. Yohanes Krisostomos</option>
+     <option value="basilius">Liturgi Suci Js. Basilius Agung</option>
+    </optgroup>
+    <optgroup label="Ibadah Harian">
+     <option value="tipika">Tata Ibadah Tipika</option>
+     <option value="paraklisis">Paraklisis Singkat kepada Theotokos</option>
+    </optgroup>
+    <optgroup label="Akathist">
+     <option value="akathist-yesus">Akathist Tuhan Yesus Termanis</option>
+     <option value="akathist-petruspaulus">Akathist Rasul Petrus dan Paulus</option>
+     <option value="akathist-yohanes">Akathist Yohanes Pembaptis</option>
+     <option value="akathist-theotokos">Akathist Theotokos</option>
+     <option value="akathist-rohkudus">Akathist Roh Kudus</option>
+    </optgroup>
    </select>
    <input type="date" id="tanggal">
    <button id="tampil">Tampilkan</button>
    <button onclick="window.print()">Cetak</button>
   </div>
-  <div class="catatan">Kidung (apolitikion/kontakion), prokimenon, dan bacaan Epistel/Injil berubah otomatis mengikuti tanggal yang dipilih. Untuk hari Minggu, Apolitikion dan Kontakion Kebangkitan ditampilkan dalam bahasa Indonesia sesuai Irama hari itu.</div>
+  <div class="catatan">Apolitikion, kontakion, prokimenon, dan bacaan Epistel/Injil berubah otomatis mengikuti tanggal. Pada hari Minggu, Apolitikion dan Kontakion Kebangkitan tampil dalam bahasa Indonesia sesuai Irama hari itu.</div>
  </div>
  <div id="isi"></div>
 </main>
 <div id="footer"></div>
 <script src="data/kidung-id.js"></script>
 <script src="data/terjemahan-id.js"></script>
+<script src="data/teks-krisostomos.js"></script>
+<script src="data/teks-basilius.js"></script>
+<script src="data/teks-tipika.js"></script>
+<script src="data/teks-paraklisis.js"></script>
+<script src="data/teks-akathist.js"></script>
 <script src="data/teks-id.js"></script>
 <script src="assets/app.js"></script>
 <script>
