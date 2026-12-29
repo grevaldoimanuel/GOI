@@ -1,0 +1,48 @@
+:root{--emas:#b8860b;--gelap:#1d2430;--terang:#f7f4ec;--abu:#6b7280;--merah:#8b1e1e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--terang);color:#222;line-height:1.65}
+header{background:var(--gelap);color:#fff;padding:14px 20px}
+header .judul{font-size:1.15rem;font-weight:bold}
+header .sub{font-size:.85rem;color:#d9c9a3}
+nav{background:#2a3446;padding:8px 20px;display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#eee;text-decoration:none;padding:6px 12px;border-radius:6px;font-size:.95rem}
+nav a:hover,nav a.aktif{background:var(--emas);color:#fff}
+main{max-width:980px;margin:24px auto;padding:0 16px}
+.kartu{background:#fff;border:1px solid #e3ddcf;border-radius:10px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.kartu h2{margin-top:0;color:var(--gelap);border-bottom:2px solid var(--emas);padding-bottom:6px;font-size:1.2rem}
+.kartu h3{color:var(--merah);margin:14px 0 6px;font-size:1.05rem}
+.lencana{display:inline-block;background:#efe7d2;color:#6b4e00;border-radius:20px;padding:2px 12px;font-size:.8rem;margin:2px 4px 2px 0}
+.lencana.raya{background:var(--merah);color:#fff}
+.lencana.puasa{background:#3f5a3f;color:#fff}
+.peran{font-weight:bold;color:var(--merah)}
+.rubrik{font-style:italic;color:var(--abu);font-size:.92rem}
+.teks{white-space:pre-wrap;margin:6px 0 12px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.menu a{display:block;background:#fff;border:1px solid #e3ddcf;border-radius:10px;padding:16px;text-decoration:none;color:var(--gelap)}
+.menu a:hover{border-color:var(--emas)}
+.menu b{display:block;color:var(--merah);margin-bottom:4px}
+.grid-kal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.grid-kal .kepala{font-weight:bold;text-align:center;padding:6px 0;color:var(--gelap)}
+.sel{background:#fff;border:1px solid #e3ddcf;border-radius:8px;min-height:74px;padding:6px;font-size:.8rem;cursor:pointer}
+.sel:hover{border-color:var(--emas)}
+.sel .tgl{font-weight:bold}
+.sel.raya{background:#f6e3e3;border-color:var(--merah)}
+.sel.puasa{background:#eef2ea}
+.sel.ini{outline:2px solid var(--emas)}
+.baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+select,input[type=date],button{font:inherit;padding:8px 12px;border:1px solid #c9c2b0;border-radius:8px;background:#fff}
+button{cursor:pointer;background:var(--gelap);color:#fff;border:none}
+button:hover{background:var(--emas)}
+a.tombol{display:inline-block;background:var(--gelap);color:#fff;padding:6px 14px;border-radius:8px;text-decoration:none;font-size:.9rem}
+a.tombol:hover{background:var(--emas)}
+.catatan{background:#fdf6e3;border-left:4px solid var(--emas);padding:10px 14px;font-size:.9rem;margin:10px 0}
+.inggris{color:var(--abu);font-size:.85rem;font-style:italic}
+.santo{display:flex;gap:14px;align-items:flex-start;border-top:1px dashed #ddd;padding:12px 0}
+.santo img{width:64px;height:80px;object-fit:cover;border-radius:6px}
+footer{background:var(--gelap);color:#cfc8b8;text-align:center;padding:18px;font-size:.85rem;margin-top:40px}
+footer a{color:#e8d9ae}
+.muat{color:var(--abu);font-style:italic}
+details{margin:8px 0}
+summary{cursor:pointer;color:var(--merah);font-weight:bold}
+@media(max-width:640px){.grid-kal{font-size:.7rem}.sel{min-height:60px}}
+@media print{header,nav,footer,.baris,.tombol{display:none}main{max-width:100%}}
