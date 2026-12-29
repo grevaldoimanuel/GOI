@@ -157,8 +157,20 @@ const GOI = (() => {
 
   function nav(aktif) {
     const items = [['index.html','Beranda'],['kalender.html','Kalender'],['liturgi.html','Liturgi & Ibadah'],['perayaan.html','Hari Raya'],['pustaka.html','Pustaka'],['tentang.html','Tentang']];
-    return `<header><div class="judul">Gereja Orthodox Indonesia</div><div class="sub">Yurisdiksi Gereja Orthodox Yunani Sejati (Genuine Greek Orthodox Church) &middot; Kalender Julian</div></header>
-    <nav>${items.map(([h,t]) => `<a href="${h}" class="${h === aktif ? 'aktif' : ''}">${t}</a>`).join('')}</nav>`;
+    return `<header>
+      <div class="baris-judul">
+        <img class="logo" src="assets/logo-goi.png" alt="Logo Gereja Orthodox Indonesia" onerror="this.style.visibility='hidden'">
+        <div class="judul-tengah">
+          <div class="judul">Gereja Orthodox Indonesia</div>
+          <div class="sub">Yurisdiksi Gereja Orthodox Yunani Sejati (Genuine Greek Orthodox Church) &middot; Kalender Julian</div>
+        </div>
+        <img class="logo" src="assets/logo-goi.png" alt="" onerror="this.style.visibility='hidden'">
+      </div>
+    </header>
+    <nav>
+      <button class="tombol-menu" type="button" aria-label="Buka atau tutup menu" onclick="this.parentNode.classList.toggle('buka')">&#9776; Menu</button>
+      <div class="tautan">${items.map(([h,t]) => `<a href="${h}" class="${h === aktif ? 'aktif' : ''}">${t}</a>`).join('')}</div>
+    </nav>`;
   }
   const footer = `<footer>Teks liturgi Indonesia: terjemahan Archimandrit Romo Daniel B.D. Byantoro, sebagaimana diterbitkan <a href="https://gerejaorthodox.id/" target="_blank" rel="noopener">gerejaorthodox.id</a>.
   Data harian: <a href="https://orthodoxatlas.org/" target="_blank" rel="noopener">Orthodox Atlas API</a> (sumber: Ponomar Project, Orthocal, OrthodoxWiki). Teks Alkitab Indonesia: <a href="https://alkitab.sabda.org/" target="_blank" rel="noopener">Alkitab SABDA</a>.</footer>`;
