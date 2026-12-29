@@ -1,63 +1,49 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liturgi & Ibadah — GOI</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gereja Orthodox Indonesia — Beranda</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div id="nav"></div>
 <main>
- <div class="kartu">
-  <h2>Liturgi & Ibadah</h2>
-  <div class="baris">
-   <select id="ibadah">
-    <optgroup label="Liturgi Suci">
-     <option value="krisostomos">Liturgi Suci Js. Yohanes Krisostomos</option>
-     <option value="basilius">Liturgi Suci Js. Basilius Agung</option>
-    </optgroup>
-    <optgroup label="Ibadah Harian">
-     <option value="tipika">Tata Ibadah Tipika</option>
-     <option value="paraklisis">Paraklisis Singkat kepada Theotokos</option>
-    </optgroup>
-    <optgroup label="Akathist">
-     <option value="akathist-yesus">Akathist Tuhan Yesus Termanis</option>
-     <option value="akathist-petruspaulus">Akathist Rasul Petrus dan Paulus</option>
-     <option value="akathist-yohanes">Akathist Yohanes Pembaptis</option>
-     <option value="akathist-theotokos">Akathist Theotokos</option>
-     <option value="akathist-rohkudus">Akathist Roh Kudus</option>
-    </optgroup>
-   </select>
-   <input type="date" id="tanggal">
-   <button id="tampil">Tampilkan</button>
-   <button onclick="window.print()">Cetak</button>
-  </div>
-  <div class="catatan">Apolitikion, kontakion, prokimenon, dan bacaan Epistel/Injil berubah otomatis mengikuti tanggal. Pada hari Minggu, Apolitikion dan Kontakion Kebangkitan tampil dalam bahasa Indonesia sesuai Irama hari itu.</div>
+ <div class="kartu" id="hari-ini"><p class="muat">Memuat data hari ini…</p></div>
+ <div class="menu">
+  <a href="liturgi.html?ibadah=krisostomos"><b>Liturgi Ilahi Minggu</b>Js. Yohanes Krisostomos, lengkap dengan kidung dan bacaan hari ini</a>
+  <a href="perayaan.html"><b>12 Hari Raya Agung</b>Tanggal otomatis tiap tahun + Paskah</a>
+  <a href="liturgi.html?ibadah=tipika"><b>Ibadah Tipika</b>Ibadah pembaca tanpa imam</a>
+  <a href="liturgi.html?ibadah=paraklisis"><b>Paraklisis</b>Permohonan kepada Sang Theotokos</a>
+  <a href="liturgi.html?ibadah=akathist-theotokos"><b>Akathist</b>Tuhan Yesus, Petrus & Paulus, Yohanes Pembaptis, Theotokos, Roh Kudus</a>
+  <a href="kalender.html"><b>Kalender Gereja</b>Kalender Julian, puasa, dan peringatan</a>
+  <a href="pustaka.html"><b>Pustaka Ibadah & Doa</b>Vespers, Matins, doa pagi/sore, dll.</a>
+  <a href="https://gerejaorthodox.id/" target="_blank" rel="noopener"><b>Situs Resmi GOI</b>Berita, homili, dan sinaksarion Indonesia</a>
  </div>
- <div id="isi"></div>
+ <div class="kartu"><h2>Bacaan Liturgi Hari Ini</h2><div id="bacaan"><p class="muat">Memuat…</p></div></div>
+ <div class="kartu"><h2>Apolitikion & Kontakion Hari Ini</h2><div id="kidung"><p class="muat">Memuat…</p></div></div>
+ <div class="kartu"><h2>Peringatan Orang Kudus (Sinaksarion)</h2><div id="santo"><p class="muat">Memuat…</p></div></div>
 </main>
 <div id="footer"></div>
 <script src="data/kidung-id.js"></script>
 <script src="data/terjemahan-id.js"></script>
-<script src="data/teks-krisostomos.js"></script>
-<script src="data/teks-basilius.js"></script>
-<script src="data/teks-tipika.js"></script>
-<script src="data/teks-paraklisis.js"></script>
-<script src="data/teks-akathist.js"></script>
-<script src="data/teks-id.js"></script>
 <script src="assets/app.js"></script>
 <script>
-document.getElementById('nav').innerHTML = GOI.nav('liturgi.html');
+document.getElementById('nav').innerHTML = GOI.nav('index.html');
 document.getElementById('footer').innerHTML = GOI.footer;
-const selI = document.getElementById('ibadah'), selT = document.getElementById('tanggal');
-selI.value = GOI.qs('ibadah') || 'krisostomos';
-selT.value = GOI.qs('date') || GOI.todayISO();
-function muat() {
-  history.replaceState(null, '', `liturgi.html?ibadah=${selI.value}&date=${selT.value}`);
-  GOI.renderService(document.getElementById('isi'), selI.value, selT.value);
-}
-document.getElementById('tampil').onclick = muat;
-muat();
+(async () => {
+  const date = GOI.qs('date') || GOI.todayISO();
+  try {
+    const [day, hymns, readings] = await Promise.all([GOI.getDay(date), GOI.getHymns(date), GOI.getReadings(date)]);
+    document.getElementById('hari-ini').innerHTML = GOI.headerDay(day, date) +
+      `<p style="margin-top:10px"><a class="tombol" href="liturgi.html?date=${date}">Buka Liturgi hari ini</a> <a class="tombol" href="kalender.html">Kalender</a></p>`;
+    GOI.renderReadings(document.getElementById('bacaan'), readings.data || []);
+    GOI.renderHymns(document.getElementById('kidung'), hymns.hymns || [], day);
+    await GOI.renderSaints(document.getElementById('santo'), day);
+  } catch (e) {
+    document.getElementById('hari-ini').innerHTML = '<p class="muat">Gagal memuat data harian. Periksa koneksi internet lalu muat ulang halaman.</p>';
+  }
+})();
 </script>
 </body>
 </html>
