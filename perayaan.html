@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari Raya Gereja — GOI</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="nav"></div>
+<main>
+ <div class="kartu">
+  <h2>Paskah dan 12 Hari Raya Agung — tahun <span id="thn"></span></h2>
+  <div class="catatan">Tanggal dihitung otomatis untuk kalender Julian (kalender lama) yang dipakai GOI. Klik tanggal untuk membuka Liturgi hari raya tersebut.</div>
+  <div id="daftar"><p class="muat">Menghitung tanggal hari raya…</p></div>
+ </div>
+ <div class="kartu"><h2>Peringatan Penting Lainnya</h2><div id="lain"><p class="muat">Memuat…</p></div></div>
+</main>
+<div id="footer"></div>
+<script src="data/terjemahan-id.js"></script>
+<script src="assets/app.js"></script>
+<script>
+document.getElementById('nav').innerHTML = GOI.nav('perayaan.html');
+document.getElementById('footer').innerHTML = GOI.footer;
+const URUT = ['pascha','nativity','theophany','presentation','annunciation','palm-sunday','ascension','pentecost','transfiguration','dormition','exaltation-cross','entry-theotokos','nativity-theotokos'];
+(async () => {
+  const y = new Date().getFullYear();
+  document.getElementById('thn').textContent = y;
+  try {
+    const [feasts, days] = await Promise.all([
+      GOI.api('/feasts', {lang:'en', limit:100}),
+      GOI.api('/calendar/range', {start:`${y}-01-01`, end:`${y}-12-31`, system:GOI.SYS, jurisdiction:GOI.JUR, lang:'en', text_relevance:false})
+    ]);
+    const peta = {};
+    for (const d of days) for (const f of (d.feasts || [])) (peta[f] = peta[f] || []).push(d);
+    const bySlug = Object.fromEntries(feasts.data.map(f => [f.slug, f]));
+    const baris = f => {
+      const judul = (TERJ.feasts[f] && TERJ.feasts[f].title) || (bySlug[f] ? bySlug[f].title : f);
+      const tgl = (peta[f] || []).map(d =>
+        `<a class="tombol" href="liturgi.html?ibadah=krisostomos&date=${d.date}">${GOI.fmt(d.date)}</a>
+         <span class="rubrik">tanggal gereja: ${d.church_day}/${d.church_month} (Julian)</span>`).join('<br>');
+      return `<h3>${GOI.esc(judul)}</h3><div>${tgl || '<span class="muat">tanggal belum tersedia untuk tahun ini</span>'}</div>`;
+    };
+    document.getElementById('daftar').innerHTML = URUT.filter(f => bySlug[f] || peta[f]).map(baris).join('');
+    document.getElementById('lain').innerHTML = feasts.data.filter(f => !URUT.includes(f.slug)).map(f => {
+      const tgl = (peta[f.slug] || []).map(d => `<a href="index.html?date=${d.date}">${GOI.fmt(d.date)}</a>`).join(', ');
+      return `<div class="teks"><b>${GOI.esc(f.title)}</b>${tgl ? ' — ' + tgl : ''}</div>`;
+    }).join('');
+  } catch (e) {
+    document.getElementById('daftar').innerHTML = '<p class="muat">Gagal memuat data hari raya.</p>';
+  }
+})();
+</script>
+</body>
+</html>
