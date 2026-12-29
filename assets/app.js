@@ -159,12 +159,12 @@ const GOI = (() => {
     const items = [['index.html','Beranda'],['kalender.html','Kalender'],['liturgi.html','Liturgi & Ibadah'],['perayaan.html','Hari Raya'],['pustaka.html','Pustaka'],['tentang.html','Tentang']];
     return `<header>
       <div class="baris-judul">
-        <img class="logo" src="assets/logo-goi.png" alt="Logo Gereja Orthodox Indonesia" onerror="this.style.visibility='hidden'">
+        <img class="logo" src="assets/logo-goi.jpg" alt="Logo Gereja Orthodox Indonesia" onerror="this.style.visibility='hidden'">
         <div class="judul-tengah">
           <div class="judul">Gereja Orthodox Indonesia</div>
           <div class="sub">Yurisdiksi Gereja Orthodox Yunani Sejati (Genuine Greek Orthodox Church) &middot; Kalender Julian</div>
         </div>
-        <img class="logo" src="assets/logo-goi.png" alt="" onerror="this.style.visibility='hidden'">
+        <img class="logo" src="assets/logo-goi.jpg" alt="" onerror="this.style.visibility='hidden'">
       </div>
     </header>
     <nav>
