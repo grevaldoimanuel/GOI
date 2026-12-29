@@ -43,60 +43,47 @@ const GOI = (() => {
     }).join('; ');
   }
 
-    /* ---- Pembacaan Alkitab inline (PBTB2) ---- */
-  let _cacheAlkitab;
-  async function muatCache() {
-    if (_cacheAlkitab !== undefined) return _cacheAlkitab;
-    try { const r = await fetch('data/alkitab-cache.json'); _cacheAlkitab = r.ok ? await r.json() : {}; }
-    catch (e) { _cacheAlkitab = {}; }
-    return _cacheAlkitab;
-  }
-  async function teksPerikop(canonical) {
-    const manual = (typeof ALKITAB !== 'undefined') ? ALKITAB : {};
-    const cache = await muatCache();
-    const sumber = new Set(); const out = [];
-    for (const run of String(canonical).split('|')) {
-      const m = run.trim().match(/^([A-Z0-9]+) (\d+):(\d+)-(\d+):(\d+)$/);
-      if (!m) return null;
-      let html = '';
-      if (m[2] === m[4]) {
-        const baris = [];
-        for (let v = +m[3]; v <= +m[5]; v++) {
-          const k = `${m[1]} ${m[2]}:${v}`;
-          const t = (manual.ayat && manual.ayat[k]) || (cache.ayat && cache.ayat[k]);
-          if (!t) { baris.length = 0; break; }
-          baris.push(`<span class="ayat"><sup>${v}</sup>${esc(t)}</span>`);
-          sumber.add((manual.ayat && manual.ayat[k]) ? ((manual.meta && manual.meta.nama) || 'Teks lokal') : ((cache.meta && cache.meta.nama) || 'PBTB2'));
-        }
-        if (baris.length) html = baris.join(' ');
-      }
-      if (!html) {
-        const t = (manual.perikop && manual.perikop[run]) || (cache.perikop && cache.perikop[run]);
-        if (!t) return null;
-        html = esc(t);
-        sumber.add((manual.perikop && manual.perikop[run]) ? ((manual.meta && manual.meta.nama) || 'Teks lokal') : ((cache.meta && cache.meta.nama) || 'PBTB2'));
-      }
-      out.push(`<p class="teks">${html}</p>`);
-    }
-    return {html: out.join(''), sumber: [...sumber].join(' · ')};
-  }
+  /* ---- Pembacaan Alkitab inline (langsung dari browser) ---- */
+  async function teksPerikop(canonical) { return BACA.perikop(canonical); }
   function bacaanHTML(canonical) {
     if (!canonical) return '';
+    const s = BACA.pilihan();
     return `<div class="bacaan" data-ref="${esc(canonical)}">
-      <button type="button" class="buka-bacaan">Baca ayat di halaman ini</button>
+      <div class="baris-baca">
+        <button type="button" class="buka-bacaan">Baca ayat di halaman ini</button>
+        <select class="pilih-sumber" title="Pilih terjemahan">${BACA.daftar().map(x => `<option value="${x.id}"${x.id === s ? ' selected' : ''}>${x.nama}</option>`).join('')}</select>
+      </div>
       <div class="isi-bacaan" hidden></div></div>`;
   }
-  document.addEventListener('click', async e => {
-    const b = e.target.closest('.buka-bacaan'); if (!b) return;
-    const kotak = b.parentNode, isi = kotak.querySelector('.isi-bacaan');
-    if (!isi.hidden) { isi.hidden = true; b.textContent = 'Baca ayat di halaman ini'; return; }
-    isi.hidden = false; b.textContent = 'Tutup ayat';
-    if (isi.dataset.muat) return;
+  async function isiBacaan(kotak) {
+    const isi = kotak.querySelector('.isi-bacaan');
+    isi.hidden = false; isi.dataset.muat = '';
     isi.innerHTML = '<p class="muat">Memuat ayat…</p>';
-    const hasil = await teksPerikop(kotak.dataset.ref);
-    isi.innerHTML = hasil ? hasil.html + `<div class="inggris">Sumber: ${esc(hasil.sumber)}</div>`
-      : '<div class="catatan">Teks perikop ini belum tersimpan di situs. Jalankan workflow <b>Isi Alkitab PBTB2</b> pada tab Actions sekali (lihat langkah deploy), lalu muat ulang halaman ini; ayat akan tampil di sini tanpa membuka situs lain.</div>';
+    try {
+      const h = await teksPerikop(kotak.dataset.ref);
+      isi.innerHTML = h ? h.html + `<div class="inggris">${esc(h.sumber)}<br>${esc(h.hak)}</div>`
+        : '<div class="catatan">Ayat belum berhasil dimuat. Periksa koneksi, lalu tutup dan buka kembali.</div>';
+    } catch (e) {
+      isi.innerHTML = '<div class="catatan">Sumber sedang membatasi permintaan. Tunggu beberapa detik, lalu tutup dan buka kembali.</div>';
+    }
     isi.dataset.muat = '1';
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.buka-bacaan'); if (!b) return;
+    const kotak = b.parentNode.parentNode, isi = kotak.querySelector('.isi-bacaan');
+    if (!isi.hidden) { isi.hidden = true; b.textContent = 'Baca ayat di halaman ini'; return; }
+    b.textContent = 'Tutup ayat';
+    if (isi.dataset.muat) { isi.hidden = false; return; }
+    isiBacaan(kotak);
+  });
+  document.addEventListener('change', e => {
+    const s = e.target.closest('.pilih-sumber'); if (!s) return;
+    BACA.pilih(s.value);
+    document.querySelectorAll('.pilih-sumber').forEach(x => x.value = s.value);
+    document.querySelectorAll('.bacaan').forEach(k => {
+      const isi = k.querySelector('.isi-bacaan');
+      if (!isi.hidden) isiBacaan(k); else isi.dataset.muat = '';
+    });
   });
 
   const getDay = d => api('/calendar/day', {date:d, system:SYS, jurisdiction:JUR, lang:'en'});
