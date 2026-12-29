@@ -83,3 +83,7 @@ summary{cursor:pointer;color:var(--merah);font-weight:bold}
  .kartu{padding:14px}
 }
 @media print{header,nav,footer,.baris,.tombol{display:none}main{max-width:100%}}
+
+.isi-bacaan{background:#fbf9f3;border:1px solid #e3ddcf;border-radius:8px;padding:12px 14px;margin:8px 0}
+.isi-bacaan .ayat sup{color:var(--merah);font-weight:bold;margin-right:3px;font-size:.72em}
+.buka-bacaan{background:var(--merah)}
