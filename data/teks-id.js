@@ -16,7 +16,7 @@ const TEKS = (() => {
   pasang('purna-bujana-natal','Purna Bujana Agung Natal','docs/Lampiran_Purna_Bujana_Agung_Natal.pdf', N.purnaBujana || null, 'Dilayani sesudah Liturgi Basilius pada Senja Agung Malam Natal. Teks penuh sesuai lampiran GOI.');
   pasang('senja-agung-natal','Senja Agung Malam Natal','docs/Senja_Agung_Malam_Natal.pdf', N.senja || null, 'Teks lengkap (Mazmur 104, stikera, prokimenon, dan bacaan) menyusul pada Bagian 6; sementara gunakan PDF buku di atas.');
   pasang('sembahyang-raja-natal','Sembahyang Raja Malam Kelahiran Kristus','docs/Sembahyang_Raja_Malam_Natal.pdf', N.raja || null, 'Jam Pertama, Ketiga, Keenam, dan Kesembilan (12 Mazmur + stikera). Teks lengkap menyusul pada Bagian 6; sementara gunakan PDF buku di atas.');
-  const AK = ada('TEKS_AKATHIST') ? TEKS_AKATHIST : {};
+  const AK = Object.assign({}, ada('TEKS_AKATHIST') ? TEKS_AKATHIST : {}, ada('TEKS_AKATHIST_2') ? TEKS_AKATHIST_2 : {});
   const ak = (k, judul, pdf, ket) => pasang(k, judul, pdf, AK[k] || null, ket + ' Teks lengkap sesuai buku GOI, dipublikasikan dengan izin.');
   ak('akathist-yesus','Akathist kepada Tuhan Yesus Termanis','docs/Akathist_bagi_Tuhan_Jesus.pdf','Paroikia Js. Petrus dan Paulus.');
   ak('akathist-petruspaulus','Akathist kepada Rasul Petrus dan Paulus','docs/AKATHIST_kepada_Rasul_Petrus_dan_Paulus.pdf','Rm. Yakobus Jimmy S. Mboe, 2025.');
