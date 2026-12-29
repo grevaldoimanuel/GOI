@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pustaka Ibadah & Doa — GOI</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="nav"></div>
+<main>
+ <div class="kartu">
+  <h2>Pustaka Ibadah & Doa</h2>
+  <div class="baris">
+   <select id="jenis"><option value="service">Ibadah</option><option value="prayer">Doa</option></select>
+   <select id="dok"></select>
+   <input type="date" id="tanggal">
+   <button id="tampil">Buka</button>
+  </div>
+  <div class="catatan">Teks pada halaman ini berasal dari Orthodox Atlas dan saat ini berbahasa Inggris (bahasa Indonesia belum tersedia di API). Untuk Liturgi, Tipika, dan Paraklisis berbahasa Indonesia, gunakan menu <a href="liturgi.html">Liturgi & Ibadah</a>.</div>
+ </div>
+ <div id="isi"></div>
+</main>
+<div id="footer"></div>
+<script src="assets/app.js"></script>
+<script>
+document.getElementById('nav').innerHTML = GOI.nav('pustaka.html');
+document.getElementById('footer').innerHTML = GOI.footer;
+const jenis = document.getElementById('dok');
+document.getElementById('tanggal').value = GOI.todayISO();
+async function daftar() {
+  const t = document.getElementById('jenis').value;
+  const r = await GOI.api('/documents', {type:t, lang:'en', limit:500});
+  jenis.innerHTML = r.data.map(d => `<option value="${d.slug}">${GOI.esc(d.title)}</option>`).join('');
+}
+async function buka() {
+  const t = document.getElementById('jenis').value, slug = jenis.value, date = document.getElementById('tanggal').value;
+  const isi = document.getElementById('isi');
+  isi.innerHTML = '<p class="muat">Memuat…</p>';
+  try {
+    let doc;
+    if (t === 'service') doc = await GOI.api(`/day/${date}/services/${slug}`, {system:GOI.SYS, jurisdiction:GOI.JUR, lang:'en'});
+    else doc = await GOI.api(`/documents/${t}/${slug}`, {lang:'en'});
+    const out = [`<div class="kartu"><h2>${GOI.esc(doc.title)}</h2>${doc.description ? GOI.md(doc.description) : ''}<div class="inggris">Bahasa Inggris; bagian harian terisi otomatis untuk tanggal ${GOI.fmt(date)}.</div></div>`];
+    for (const s of (doc.sections || [])) {
+      let b = `<div class="kartu">${s.title ? '<h2>' + GOI.esc(s.title) + '</h2>' : ''}${s.body ? GOI.md(s.body) : ''}`;
+      for (const h of (s.hymns || [])) b += `<h3>${GOI.esc(h.title || h.kind)}${h.tone ? ' (Irama ' + h.tone + ')' : ''}</h3><div class="teks">${GOI.esc(h.body)}</div>`;
+      for (const r of (s.readings || [])) {
+        const ref = GOI.refID(r);
+        b += `<h3>${GOI.esc(r.type)}</h3><div class="teks"><b>${GOI.esc(ref)}</b></div><a class="tombol" target="_blank" rel="noopener" href="${GOI.sabda(ref)}">Baca teks Indonesia (SABDA)</a>`;
+        if (r.verses && r.verses.length) b += `<details><summary>Teks Inggris</summary><div class="teks">${GOI.esc(r.verses.map(v => v.text).join(' '))}</div></details>`;
+      }
+      out.push(b + '</div>');
+    }
+    isi.innerHTML = out.join('');
+  } catch (e) { isi.innerHTML = '<p class="muat">Teks tidak tersedia untuk pilihan ini.</p>'; }
+}
+document.getElementById('jenis').onchange = daftar;
+document.getElementById('tampil').onclick = buka;
+daftar().then(buka);
+</script>
+</body>
+</html>
