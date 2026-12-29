@@ -21,6 +21,7 @@ const GOI = (() => {
     try { sessionStorage.setItem(key, JSON.stringify(j)); } catch (e) {}
     return j;
   }
+  
   const pad = n => String(n).padStart(2, '0');
   function todayISO() { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function fmt(iso) { const d = new Date(iso + 'T12:00:00'); return HARI[d.getDay()] + ', ' + d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear(); }
@@ -31,6 +32,7 @@ const GOI = (() => {
     return esc(t).split(/\n{2,}/).map(p =>
       '<p>' + p.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/\n/g,'<br>') + '</p>').join('');
   }
+  
   function refID(r) {
     if (!r.canonical_range) return r.reference || '';
     return r.canonical_range.split('|').map(run => {
@@ -40,7 +42,62 @@ const GOI = (() => {
       return m[2] === m[4] ? `${nama} ${m[2]}:${m[3]}-${m[5]}` : `${nama} ${m[2]}:${m[3]}-${m[4]}:${m[5]}`;
     }).join('; ');
   }
-  const sabda = ref => 'https://alkitab.sabda.org/passage.php?passage=' + encodeURIComponent(ref);
+
+    /* ---- Pembacaan Alkitab inline (PBTB2) ---- */
+  let _cacheAlkitab;
+  async function muatCache() {
+    if (_cacheAlkitab !== undefined) return _cacheAlkitab;
+    try { const r = await fetch('data/alkitab-cache.json'); _cacheAlkitab = r.ok ? await r.json() : {}; }
+    catch (e) { _cacheAlkitab = {}; }
+    return _cacheAlkitab;
+  }
+  async function teksPerikop(canonical) {
+    const manual = (typeof ALKITAB !== 'undefined') ? ALKITAB : {};
+    const cache = await muatCache();
+    const sumber = new Set(); const out = [];
+    for (const run of String(canonical).split('|')) {
+      const m = run.trim().match(/^([A-Z0-9]+) (\d+):(\d+)-(\d+):(\d+)$/);
+      if (!m) return null;
+      let html = '';
+      if (m[2] === m[4]) {
+        const baris = [];
+        for (let v = +m[3]; v <= +m[5]; v++) {
+          const k = `${m[1]} ${m[2]}:${v}`;
+          const t = (manual.ayat && manual.ayat[k]) || (cache.ayat && cache.ayat[k]);
+          if (!t) { baris.length = 0; break; }
+          baris.push(`<span class="ayat"><sup>${v}</sup>${esc(t)}</span>`);
+          sumber.add((manual.ayat && manual.ayat[k]) ? ((manual.meta && manual.meta.nama) || 'Teks lokal') : ((cache.meta && cache.meta.nama) || 'PBTB2'));
+        }
+        if (baris.length) html = baris.join(' ');
+      }
+      if (!html) {
+        const t = (manual.perikop && manual.perikop[run]) || (cache.perikop && cache.perikop[run]);
+        if (!t) return null;
+        html = esc(t);
+        sumber.add((manual.perikop && manual.perikop[run]) ? ((manual.meta && manual.meta.nama) || 'Teks lokal') : ((cache.meta && cache.meta.nama) || 'PBTB2'));
+      }
+      out.push(`<p class="teks">${html}</p>`);
+    }
+    return {html: out.join(''), sumber: [...sumber].join(' · ')};
+  }
+  function bacaanHTML(canonical) {
+    if (!canonical) return '';
+    return `<div class="bacaan" data-ref="${esc(canonical)}">
+      <button type="button" class="buka-bacaan">Baca ayat di halaman ini (PBTB2)</button>
+      <div class="isi-bacaan" hidden></div></div>`;
+  }
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.buka-bacaan'); if (!b) return;
+    const kotak = b.parentNode, isi = kotak.querySelector('.isi-bacaan');
+    if (!isi.hidden) { isi.hidden = true; b.textContent = 'Baca ayat di halaman ini (PBTB2)'; return; }
+    isi.hidden = false; b.textContent = 'Tutup ayat';
+    if (isi.dataset.muat) return;
+    isi.innerHTML = '<p class="muat">Memuat ayat…</p>';
+    const hasil = await teksPerikop(kotak.dataset.ref);
+    isi.innerHTML = hasil ? hasil.html + `<div class="inggris">Sumber: ${esc(hasil.sumber)}</div>`
+      : '<div class="catatan">Teks perikop ini belum tersimpan di situs. Jalankan workflow <b>Isi Alkitab PBTB2</b> pada tab Actions sekali (lihat langkah deploy), lalu muat ulang halaman ini; ayat akan tampil di sini tanpa membuka situs lain.</div>';
+    isi.dataset.muat = '1';
+  });
 
   const getDay = d => api('/calendar/day', {date:d, system:SYS, jurisdiction:JUR, lang:'en'});
   const getHymns = d => api('/hymns/day', {date:d, system:SYS, jurisdiction:JUR, lang:'en'});
@@ -75,6 +132,7 @@ const GOI = (() => {
     }
     return {text: h.body || '', id: false};
   }
+  
   function hymnCard(h, day) {
     const j = hymnText(h, day);
     const judul = h.title || (h.kind === 'troparion' ? 'Apolitikion / Troparion' : h.kind === 'kontakion' ? 'Kontakion' : h.kind);
@@ -82,10 +140,12 @@ const GOI = (() => {
     const ket = j.id ? '' : '<div class="inggris">Teks bahasa Inggris dari sumber; terjemahan Indonesia dapat ditambahkan pada data/terjemahan-id.js.</div>';
     return `<h3>${esc(judul)} ${nada}</h3><div class="teks">${esc(j.text)}</div>${ket}`;
   }
+  
   function renderHymns(mount, hymns, day, kind) {
     const list = hymns.filter(h => !kind || h.kind === kind);
     mount.innerHTML = list.length ? list.map(h => hymnCard(h, day)).join('') : '<p class="muat">Tidak ada kidung khusus untuk hari ini.</p>';
   }
+  
   function readingCard(r) {
     const ref = refID(r);
     const jenis = r.type === 'epistle' ? 'Pembacaan Surat Rasuliah' : r.type === 'gospel' ? 'Pembacaan Injil Suci' : r.type;
@@ -93,10 +153,12 @@ const GOI = (() => {
       <div class="teks"><b>${esc(ref)}</b>${r.description ? '<br><span class="rubrik">' + esc(r.description) + '</span>' : ''}</div>
       <a class="tombol" target="_blank" rel="noopener" href="${sabda(ref)}">Baca teks Indonesia (Alkitab SABDA)</a>`;
   }
+  
   function renderReadings(mount, readings, type) {
     const list = readings.filter(r => r.service === 'liturgy' && (!type || r.type === type));
     mount.innerHTML = list.length ? list.map(readingCard).join('') : '<p class="muat">Tidak ada bacaan Liturgi untuk hari ini (misalnya hari puasa tanpa Liturgi).</p>';
   }
+  
   async function renderSaints(mount, day) {
     const slugs = (day.saints || []).slice(0, 8);
     if (!slugs.length) { mount.innerHTML = '<p class="muat">Tidak ada peringatan orang kudus khusus.</p>'; return; }
@@ -124,6 +186,7 @@ const GOI = (() => {
     if (l.peran) return `<div class="teks"><span class="peran">${esc(l.peran)}:</span> ${esc(l.teks)}</div>`;
     return `<div class="teks">${esc(l.teks)}</div>`;
   }
+  
   async function renderService(mount, serviceId, date) {
     const svc = TEKS.services[serviceId];
     if (!svc) { mount.innerHTML = '<p>Ibadah tidak dikenal.</p>'; return; }
