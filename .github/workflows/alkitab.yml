@@ -1,0 +1,23 @@
+name: Isi Alkitab PBTB2
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 1 * *'
+permissions:
+  contents: write
+jobs:
+  isi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/isi-alkitab.mjs
+        env:
+          YVP_APP_KEY: ${{ secrets.YVP_APP_KEY }}
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add data/alkitab-cache.json
+          git diff --cached --quiet || git commit -m "Cache Alkitab PBTB2 diperbarui"
+          git push
