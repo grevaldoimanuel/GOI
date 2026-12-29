@@ -1,6 +1,11 @@
 name: Isi Alkitab PBTB2
 on:
   workflow_dispatch:
+    inputs:
+      bible_id:
+        description: 'ID versi Alkitab (3384=AGS, 2727=FAYH, atau ID lain dari hasil cek)'
+        required: false
+        default: '3384'
   schedule:
     - cron: '0 2 1 * *'
 permissions:
@@ -27,8 +32,9 @@ jobs:
         run: node scripts/isi-alkitab.mjs
         env:
           YVP_APP_KEY: ${{ secrets.YVP_APP_KEY }}
+          BIBLE_ID: ${{ github.event.inputs.bible_id || '3384' }}
       - name: Simpan hasil ke repositori
         run: |
           git add data/alkitab-cache.json
-          git diff --cached --quiet || git commit -m "Cache Alkitab PBTB2 diperbarui"
+          git diff --cached --quiet || git commit -m "Cache Alkitab diperbarui"
           git push origin HEAD:"$GITHUB_REF_NAME"
