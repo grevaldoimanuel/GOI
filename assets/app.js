@@ -116,11 +116,11 @@ const GOI = (() => {
     const ref = refID(r);
     const T = trHari();
     const tr = (T && T.dm) ? T.dm[r.canonical_range || ref] : null;
-    const M = (typeof TERJ !== 'undefined' && TERJ.readings) ? TERJ.readings : {};
-    const ket = M[r.canonical_range] || tr || r.description;
+    const ket = tr || r.description;
     const jenis = r.type === 'epistle' ? 'Pembacaan Surat Rasuliah' : r.type === 'gospel' ? 'Pembacaan Injil Suci' : r.type;
-    return '<h3>' + jenis + (r.set ? ' (set ' + r.set + ')' : '') + '</h3>' +
-      '<div class="teks"><b>' + esc(ref) + '</b> <span class="lencana">Alkitab</span>' + (ket ? '<br><span class="rubrik">' + esc(ket) + '</span>' : '') + '</div>' +
+    const setTxt = r.set ? 'Set ' + r.set + (ket ? ' — ' + ket : '') : (ket || '');
+    return '<h3>' + jenis + (setTxt ? ': ' + esc(setTxt) : '') + '</h3>' +
+      '<div class="teks"><b>' + esc(ref) + '</b> <span class="lencana">Alkitab</span></div>' +
       bacaanHTML(r.canonical_range);
   }
   function renderReadings(mount, readings, type) {
