@@ -120,6 +120,8 @@ const GOI = (() => {
     }
     const kk = kunciKidung(h);
     if (T.hymns && T.hymns[kk]) return {text: T.hymns[kk], id: true};
+    const kk = kunciKidung(h);
+    if (T.hymns && T.hymns[kk]) return {text: T.hymns[kk], id: true};
     return {text: h.body || '', id: false};
   }
   
