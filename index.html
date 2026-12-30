@@ -41,6 +41,7 @@ document.getElementById('footer').innerHTML = GOI.footer;
   const date = GOI.qs('date') || GOI.todayISO();
   try {
     const [day, hymns, readings] = await Promise.all([GOI.getDay(date), GOI.getHymns(date), GOI.getReadings(date)]);
+    window.__TRH = await TR.hari(date); window.__TRDATE = date;
     document.getElementById('hari-ini').innerHTML = GOI.headerDay(day, date) +
       `<p style="margin-top:10px"><a class="tombol" href="liturgi.html?date=${date}">Buka Liturgi hari ini</a> <a class="tombol" href="kalender.html">Kalender</a></p>`;
     GOI.renderReadings(document.getElementById('bacaan'), readings.data || []);
