@@ -139,7 +139,7 @@ const GOI = (() => {
       const tr = B[s];
       if (tr && tr.n) {
         const ringkas = (T[s] && T[s].ringkasan) || (tr.l ? tr.l.split('\n')[0].slice(0, 260) + '…' : '');
-        out.push('<div class="santo"><div><b><a href="' + tautan(s) + '">' + esc(tr.n) + '</a></b>' +
+        out.push('<div class="santo"><div><b><a href="' + tautan(s) + '">' + esc((T[s] && T[s].name) || tr.n) + '</a></b>' +
           (tr.r ? ' <span class="lencana">' + esc(tr.r) + '</span>' : '') +
           '<div>' + esc(ringkas) + '</div></div></div>');
         continue;
