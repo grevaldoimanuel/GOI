@@ -1,12 +1,17 @@
-/* Terjemahan manual (kurasi) GOI — Batch 6.
+/* Terjemahan manual (kurasi) GOI — Batch 6 revisi.
    Lapisan ini MENANG atas terjemahan otomatis (data/tr/) dan atas teks Inggris.
    Kunci hymns: slug API, atau kunci bentuk "kind|origin|title" untuk kidung Oktoechos tanpa slug.
-   saintHymns: kidung origin "saint", dikunci per slug orang kudus.
+   saintHymns: kidung origin "saint", dikunci per slug orang kudus (h.saint_slug).
    feastHymns: kidung hari raya, dicocokkan lewat feast_slug / awalan slug kidung.
      - nativity  : kutipan teks buku GOI (lampiran Natal, Senja Agung, Purna Bujana).
-     - theophany : terjemahan kurasi dari teks Inggris (lampiran tidak memuat Teofani).
+     - theophany : terjemahan kurasi dari teks Inggris yang Kakak kirim (lampiran tak memuat Teofani).
    readings: kunci = canonical_range. saints.name: nama peringatan.
-   CATATAN: saintHymns.basil-the-great.kontakion BELUM diisi; menunggu teks Inggris dari Kakak. */
+   CATATAN SUMBER:
+     - basil-the-great : redaksi kalender Serbia (crkvenikalendar) yang tampil dari API,
+                         dikurasi gaya liturgis. BUKAN kutipan buku GOI. Bila paroki punya
+                         redaksi buku resmi, kirimkan dan teks itu yang akan menang.
+     - john-the-baptist: redaksi Menaion umum (belum diverifikasi terhadap teks API 20 Jan;
+                         kirim screenshot ?kurasi=1 tanggal 20 Jan bila ingin diselaraskan). */
 const TERJ = {
   feasts: {
     pascha: {title: 'Paskah — Kebangkitan Kristus'},
@@ -36,11 +41,12 @@ const TERJ = {
     'kontakion|octoechos|Kontakion for Wednesday (Tone 4)': `Ya Engkau yang dengan kehendak-Mu sendiri diangkat di atas salib, limpahkanlah kasih karunia-Mu kepada umat baru yang menyebut nama-Mu, ya Kristus Allah kami; kuatkanlah dengan kuasa-Mu umat yang beriman kepada-Mu, dan karuniakanlah kemenangan atas segala musuh; semoga pertolongan-Mu menjadi naungan damai dan tanda kemenangan yang tak terkalahkan.`,
     'the-holy-prophet-daniel-and-the-three-children-ananias-azarias-and-misael-troparion': `Agunglah karya iman! Di dalam sumber api, seperti di air yang menyegarkan, ketiga pemuda kudus bersukacita; dan Nabi Daniel terbukti menjadi gembala singa-singa seperti terhadap domba. Oleh doa mereka, ya Kristus Allah, selamatkanlah jiwa kami.`,
     'the-holy-prophet-daniel-and-the-three-children-ananias-azarias-and-misael-kontakion': `Diterangi oleh Roh, hatimu yang murni menjadi wadah nubuat yang sangat mulia: sebab engkau melihat perkara yang jauh seolah-olah hadir di depan mata, dan ketika dilemparkan ke dalam lubang, engkau menjinakkan singa-singa. Karena itu kami menghormatimu, ya Nabi Daniel yang terberkati dan mulia.`,
-    /* Guru Jagad Agung Basilius Agung — Troparion (Irama 4), terjemahan kurasi dari teks baku Menaion */
-    'basil-the-great-troparion': `Ke seluruh bumi telah keluar suara engkau, ya Bapa dan Guru, yang menyampaikan firman dengan cuma-cuma, menerima hikmat dari atas, dan melihat dengan jelas jalan menuju tempat tinggi: puncak kontemplasi, penyaksian akan Allah, penggenap ajaran ilahi, dalam segala hal diilhami Roh, dan dalam segala hal layak dipuji. Maka doakanlah, ya Basilius yang mahakudus, kepada Kristus Allah, agar Ia menyelamatkan jiwa kami.`,
-    /* Y.K. Yohanes Pembaptis — Troparion (Irama 2), terjemahan kurasi dari teks baku Menaion */
+    /* Guru Jagad Agung Basilius Agung — Troparion (Irama 1).
+       Kurasi gaya liturgis dari redaksi kalender Serbia yang tampil di API (bukan buku GOI). */
+    'basil-the-great-troparion': `Telah tersebar ke seluruh bumi pemberitaan-Mu, yang secara ilahi mengajarkan firman melalui suara-Mu; sebab engkau telah menjelaskan hakikat segala yang diciptakan, dan telah memuliakan kelakuan manusia. Wahai imamat kerajaan, bapa yang terhormat, mohonlah kepada Kristus Allah, agar jiwa-jiwa kami diselamatkan.`,
+    /* Y.K. Yohanes Pembaptis — Troparion (Irama 2). Redaksi Menaion umum; belum diverifikasi vs API 20 Jan. */
     'john-the-baptist-troparion': `Engkau nyata sebagai penuntun yang teguh dan pasti dari padang gurun, pembentuk utama segala rahib, dan penyaksian ilahi akan keperawanan. Engkau telah tampak, ya Perintis, baik dalam tabiat maupun perbuatan, sebagai pelayan para imam dan pemberita kasih karunia. Maka kami berseru kepadamu: Bersukacitalah, hai Pembaptis Kristus Allah kami!`,
-    /* Y.K. Yohanes Pembaptis — Kontakion (Irama 3), terjemahan kurasi dari teks baku Menaion */
+    /* Y.K. Yohanes Pembaptis — Kontakion (Irama 3). Redaksi Menaion umum; belum diverifikasi vs API 20 Jan. */
     'john-the-baptist-kontakion': `Ya Kristus Allah, Engkau berkehendak dibaptis oleh Perintis; namun Perintis itu berseru: Akulah yang perlu dibaptis oleh-Mu, ya Sang Pemberi hidup. Ketika Ia telah menggenapi seluruh kebenaran, Ia naik dari sungai Yordan, dan Roh Allah dalam rupa badan bagai burung dara memberi kesaksian tentang Dia yang sekekal dengan Bapa dan Roh; kemuliaan bagi-Mu, ya Kristus Allah.`
   },
   saintHymns: {
@@ -51,11 +57,11 @@ const TERJ = {
     'our-holy-father-nicolas-the-soldier': {
       troparion: `Dalam dirimu, ya bapa, ternyata terpelihara gambar Allah, sebab dengan memikul salib engkau mengikuti Kristus, dan dengan teladanmu engkau mengajarkan untuk memandang rendah daging sebagai sesuatu yang fana, tetapi memperhatikan jiwa sebagai sesuatu yang baka; oleh sebab itu bersama para malaikat bersukacitalah juga rohmu, ya bapa kami Nikolas yang kudus.`,
       kontakion: `Setelah mempersenjatai dirimu secara ilahi dengan kemurnian jiwa dan dengan doa yang tak putus-putusnya sebagai tombak yang kaupgang teguh, engkau, ya bapa kami Nikolas, telah menembus barisan-barisan iblis; maka tiada hentinya bersyafaatlah bagi kami semua.`
+    },
+    /* Basilius Agung — Kontakion (Irama 4). Kurasi dari redaksi kalender Serbia yang tampil di API. */
+    'basil-the-great': {
+      kontakion: `Engkau telah dinyatakan sebagai landasan yang kokoh bagi Gereja, yang mengaruniakan kepada segenap umat manusia kuasa yang tak dapat dirampas, dan mengukuhkannya dengan ajaran-ajaranmu, ya Basilius yang terhormat, pewahyu hal-hal surgawi.`
     }
-    /* basil-the-great: kontakion BELUM diisi. Menunggu Kakak mengirim teks Inggris
-       kontakion yang tampil di index.html?date=2027-01-14&kurasi=1.
-       Setelah itu tambahkan di sini:
-       'basil-the-great': { kontakion: `...terjemahan...` } */
   },
   feastHymns: {
     nativity: {
@@ -109,7 +115,6 @@ const TERJ = {
     'peter-of-canterbury': {
       name: 'Petrus dari Canterbury'
     },
-    /* --- Batch 6: 14 Januari 2027 --- */
     'basil-the-great': {
       name: 'Guru Jagad Agung Basilius Agung'
     },
@@ -134,7 +139,6 @@ const TERJ = {
     'telemachus': {
       name: 'Telemakhos'
     },
-    /* --- Batch 6: 20 Januari 2027 --- */
     'john-the-baptist': {
       name: 'Y.K. Yohanes Pembaptis'
     },
