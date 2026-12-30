@@ -1,10 +1,10 @@
 /* Favicon GOI + pemuat berkas terjemahan hasil workflow (data/tr/). */
 (function () {
   const l = document.createElement('link');
-  l.rel = 'icon'; l.type = 'image/png'; l.href = 'assets/logo-goi.png';
+  l.rel = 'icon'; l.type = 'image/jpg'; l.href = 'assets/logo-goi.jpg';
   document.head.appendChild(l);
   const a = document.createElement('link');
-  a.rel = 'apple-touch-icon'; a.href = 'assets/logo-goi.png';
+  a.rel = 'apple-touch-icon'; a.href = 'assets/logo-goi.jpg';
   document.head.appendChild(a);
 })();
 const TR = (() => {
