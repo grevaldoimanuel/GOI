@@ -1,8 +1,8 @@
-/* Terjemahan manual (kurasi) GOI — Batch 2.
+/* Terjemahan manual (kurasi) GOI — Batch 3.
    Lapisan ini MENANG atas terjemahan otomatis (data/tr/) dan atas teks Inggris.
    Kunci hymns: slug API, atau kunci bentuk "kind|origin|title" untuk kidung Oktoechos tanpa slug.
-   feastHymns: kidung buku GOI untuk hari raya; dipakai otomatis bila hari memuat raya tersebut.
-   readings: kunci = canonical_range dari API. */
+   saintHymns: kidung yang menempel pada catatan orang kudus (origin "saint"), dikunci per slug.
+   feastHymns: kidung buku GOI untuk hari raya. readings: kunci = canonical_range. */
 const TERJ = {
   feasts: {
     pascha: {title: 'Paskah — Kebangkitan Kristus'},
@@ -28,12 +28,20 @@ const TERJ = {
     'peter-and-paul': {title: 'Rasul Petrus dan Paulus'}
   },
   hymns: {
-    /* Oktoechos — Rabu (Salib), kunci menurut judul API, nada tetap */
     'troparion|octoechos|Troparion for Wednesday (Tone 1)': `Ya Tuhan, selamatkanlah umat-Mu dan berkatilah warisan-Mu; karuniakanlah kemenangan kepada umat-Mu yang beriman atas musuh, dan dengan kuasa salib-Mu peliharalah milik-Mu.`,
     'kontakion|octoechos|Kontakion for Wednesday (Tone 4)': `Ya Engkau yang dengan kehendak-Mu sendiri diangkat di atas salib, limpahkanlah kasih karunia-Mu kepada umat baru yang menyebut nama-Mu, ya Kristus Allah kami; kuatkanlah dengan kuasa-Mu umat yang beriman kepada-Mu, dan karuniakanlah kemenangan atas segala musuh; semoga pertolongan-Mu menjadi naungan damai dan tanda kemenangan yang tak terkalahkan.`,
-    /* Menaion — Nabi Daniel dan Tiga Pemuda (17 Desember Julian) */
     'the-holy-prophet-daniel-and-the-three-children-ananias-azarias-and-misael-troparion': `Agunglah karya iman! Di dalam sumber api, seperti di air yang menyegarkan, ketiga pemuda kudus bersukacita; dan Nabi Daniel terbukti menjadi gembala singa-singa seperti terhadap domba. Oleh doa mereka, ya Kristus Allah, selamatkanlah jiwa kami.`,
     'the-holy-prophet-daniel-and-the-three-children-ananias-azarias-and-misael-kontakion': `Diterangi oleh Roh, hatimu yang murni menjadi wadah nubuat yang sangat mulia: sebab engkau melihat perkara yang jauh seolah-olah hadir di depan mata, dan ketika dilemparkan ke dalam lubang, engkau menjinakkan singa-singa. Karena itu kami menghormatimu, ya Nabi Daniel yang terberkati dan mulia.`
+  },
+  saintHymns: {
+    'our-holy-mother-the-martyr-eugenia-and-those-with-her': {
+      troparion: `Domba-Mu, ya Yesus, berseru kepada-Mu dengan suara nyaring: Aku mengasihi-Mu, ya Mempelai-Ku, dan sambil mencari-Mu aku menanggung penderitaan. Dalam baptisan aku disalibkan bersama-Mu supaya aku boleh memerintah bersama-Mu, dan aku mati supaya aku hidup bersama-Mu. Terimalah aku sebagai kurban yang murni, sebab aku mempersembahkan diriku dengan kasih. Oleh doanya, selamatkanlah jiwa kami, ya Engkau yang Maharahim.`,
+      kontakion: `Engkau meninggalkan kemuliaan dunia yang sementara untuk mengikuti Kristus, dengan menjaga kemilau jiwamu tetap tak bernoda, ya Martir Eugenia yang diilhami Allah, yang layak bagi segala pujian!`
+    },
+    'our-holy-father-nicolas-the-soldier': {
+      troparion: `Dalam dirimu, ya bapa, ternyata terpelihara gambar Allah, sebab dengan memikul salib engkau mengikuti Kristus, dan dengan teladanmu engkau mengajarkan untuk memandang rendah daging sebagai sesuatu yang fana, tetapi memperhatikan jiwa sebagai sesuatu yang baka; oleh sebab itu bersama para malaikat bersukacitalah juga rohmu, ya bapa kami Nikolas yang kudus.`,
+      kontakion: `Setelah mempersenjatai dirimu secara ilahi dengan kemurnian jiwa dan dengan doa yang tak putus-putusnya sebagai tombak yang kaupgang teguh, engkau, ya bapa kami Nikolas, telah menembus barisan-barisan iblis; maka tiada hentinya bersyafaatlah bagi kami semua.`
+    }
   },
   feastHymns: {
     nativity: {
@@ -53,6 +61,14 @@ const TERJ = {
     },
     'the-holy-prophet-daniel-and-the-three-children-ananias-azarias-and-misael': {
       name: 'Nabi Kudus Daniel beserta Tiga Pemuda: Ananias, Azarias, dan Misael'
+    },
+    'our-holy-mother-the-martyr-eugenia-and-those-with-her': {
+      name: 'Bunda Suci kami, Martir Eugenia, dan mereka yang bersamanya',
+      ringkasan: `Martir Eugenia berasal dari Roma dan dibesarkan di Aleksandria, tempat ayahnya Filipus menjadi wali negeri Mesir; setelah diam-diam mengenal surat-surat Rasul Paulus, ia dibaptis bersama kedua abdinya, Protus dan Hyakinthus, dan hidup bertapa di sebuah biara sebagai rahib bernama Eugenius. Sesudah rahasianya terbuka di hadapan ayahnya sendiri, seluruh keluarganya dibaptis; di Roma ia melanjutkan hidup kerahiban, dan sesudah bertahan dari air, api, dan sepuluh hari di dalam lubang, ia dipenggal pada hari kelahiran Kristus, sebagaimana telah diberitakan Tuhan sendiri kepadanya.`
+    },
+    'our-holy-father-nicolas-the-soldier': {
+      name: 'Bapa Suci kami Nikolas Sang Prajurit, bekas panglima, rahib skima',
+      ringkasan: `Nikolas adalah panglima pasukan di bawah kaisar Bizantium Nikeforus I; pada malam sebelum pertempuran ia menolak godaan putri pemilik penginapan, dan karena itu nyawanya diselamatkan ketika seluruh kawan-kawannya gugur. Sesudah itu ia meninggalkan dunia, bertapa di sebuah gua, dan menjadi rahib skima yang tiada hentinya mendoakan para prajuritnya yang gugur, hingga dikaruniai penglihatan rohani.`
     }
   }
 };
