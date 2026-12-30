@@ -1,17 +1,20 @@
-/* Terjemahan manual (kurasi) GOI — Batch 6 revisi.
+/* Terjemahan manual (kurasi) GOI — Batch 7.
    Lapisan ini MENANG atas terjemahan otomatis (data/tr/) dan atas teks Inggris.
    Kunci hymns: slug API, atau kunci bentuk "kind|origin|title" untuk kidung Oktoechos tanpa slug.
    saintHymns: kidung origin "saint", dikunci per slug orang kudus (h.saint_slug).
    feastHymns: kidung hari raya, dicocokkan lewat feast_slug / awalan slug kidung.
-     - nativity  : kutipan teks buku GOI (lampiran Natal, Senja Agung, Purna Bujana).
-     - theophany : terjemahan kurasi dari teks Inggris yang Kakak kirim (lampiran tak memuat Teofani).
-   readings: kunci = canonical_range. saints.name: nama peringatan.
+   readings: kunci = canonical_range.
+   saints: name = nama peringatan; ringkasan = sinaksarion kurasi;
+           troparion/kontakion = teks Indonesia untuk HALAMAN SANTO (santo.html).
    CATATAN SUMBER:
-     - basil-the-great : redaksi kalender Serbia (crkvenikalendar) yang tampil dari API,
-                         dikurasi gaya liturgis. BUKAN kutipan buku GOI. Bila paroki punya
-                         redaksi buku resmi, kirimkan dan teks itu yang akan menang.
-     - john-the-baptist: redaksi Menaion umum (belum diverifikasi terhadap teks API 20 Jan;
-                         kirim screenshot ?kurasi=1 tanggal 20 Jan bila ingin diselaraskan). */
+     - nativity   : kutipan teks buku GOI (lampiran Natal, Senja Agung, Purna Bujana).
+     - theophany  : terjemahan kurasi dari teks Inggris yang Kakak kirim (lampiran tak memuat Teofani).
+     - basil      : kurasi dari redaksi kalender Serbia (crkvenikalendar) yang tampil di API.
+     - john       : troparion = kurasi dari redaksi API "In the memory of the righteous"
+                    (terverifikasi screenshot 20 Jan 2027). kontakion BELUM diisi: teks mesin
+                    kacau dan teks Inggris belum tersedia; menunggu Kakak kirim teks Inggris
+                    (saran: buka santo.html?slug=john-the-baptist&date=2027-01-20 dan salin
+                    kedua teks Inggris di sana). */
 const TERJ = {
   feasts: {
     pascha: {title: 'Paskah — Kebangkitan Kristus'},
@@ -41,13 +44,12 @@ const TERJ = {
     'kontakion|octoechos|Kontakion for Wednesday (Tone 4)': `Ya Engkau yang dengan kehendak-Mu sendiri diangkat di atas salib, limpahkanlah kasih karunia-Mu kepada umat baru yang menyebut nama-Mu, ya Kristus Allah kami; kuatkanlah dengan kuasa-Mu umat yang beriman kepada-Mu, dan karuniakanlah kemenangan atas segala musuh; semoga pertolongan-Mu menjadi naungan damai dan tanda kemenangan yang tak terkalahkan.`,
     'the-holy-prophet-daniel-and-the-three-children-ananias-azarias-and-misael-troparion': `Agunglah karya iman! Di dalam sumber api, seperti di air yang menyegarkan, ketiga pemuda kudus bersukacita; dan Nabi Daniel terbukti menjadi gembala singa-singa seperti terhadap domba. Oleh doa mereka, ya Kristus Allah, selamatkanlah jiwa kami.`,
     'the-holy-prophet-daniel-and-the-three-children-ananias-azarias-and-misael-kontakion': `Diterangi oleh Roh, hatimu yang murni menjadi wadah nubuat yang sangat mulia: sebab engkau melihat perkara yang jauh seolah-olah hadir di depan mata, dan ketika dilemparkan ke dalam lubang, engkau menjinakkan singa-singa. Karena itu kami menghormatimu, ya Nabi Daniel yang terberkati dan mulia.`,
-    /* Guru Jagad Agung Basilius Agung — Troparion (Irama 1).
-       Kurasi gaya liturgis dari redaksi kalender Serbia yang tampil di API (bukan buku GOI). */
+    /* Guru Jagad Agung Basilius Agung — Troparion (Irama 1). Kurasi dari redaksi kalender Serbia yang tampil di API. */
     'basil-the-great-troparion': `Telah tersebar ke seluruh bumi pemberitaan-Mu, yang secara ilahi mengajarkan firman melalui suara-Mu; sebab engkau telah menjelaskan hakikat segala yang diciptakan, dan telah memuliakan kelakuan manusia. Wahai imamat kerajaan, bapa yang terhormat, mohonlah kepada Kristus Allah, agar jiwa-jiwa kami diselamatkan.`,
-    /* Y.K. Yohanes Pembaptis — Troparion (Irama 2). Redaksi Menaion umum; belum diverifikasi vs API 20 Jan. */
-    'john-the-baptist-troparion': `Engkau nyata sebagai penuntun yang teguh dan pasti dari padang gurun, pembentuk utama segala rahib, dan penyaksian ilahi akan keperawanan. Engkau telah tampak, ya Perintis, baik dalam tabiat maupun perbuatan, sebagai pelayan para imam dan pemberita kasih karunia. Maka kami berseru kepadamu: Bersukacitalah, hai Pembaptis Kristus Allah kami!`,
-    /* Y.K. Yohanes Pembaptis — Kontakion (Irama 3). Redaksi Menaion umum; belum diverifikasi vs API 20 Jan. */
-    'john-the-baptist-kontakion': `Ya Kristus Allah, Engkau berkehendak dibaptis oleh Perintis; namun Perintis itu berseru: Akulah yang perlu dibaptis oleh-Mu, ya Sang Pemberi hidup. Ketika Ia telah menggenapi seluruh kebenaran, Ia naik dari sungai Yordan, dan Roh Allah dalam rupa badan bagai burung dara memberi kesaksian tentang Dia yang sekekal dengan Bapa dan Roh; kemuliaan bagi-Mu, ya Kristus Allah.`
+    /* Y.K. Yohanes Pembaptis — Troparion (Irama 2). Kurasi dari redaksi API "In the memory of the righteous" (terverifikasi screenshot 20 Jan 2027). */
+    'john-the-baptist-troparion': `Dalam kenangan akan orang-orang benar terdapat pujian, tetapi kepadamu, ya Perintis, layak dipersembahkan anugerah-anugerah dari Tuhan; sebab engkau dianggap layak untuk memuliakan, di antara mereka yang lahir dari perempuan, Dia yang telah engkau beritakan; dan setelah menderita dengan penuh sukacita demi kebenaran, engkau memberitakan kepada mereka yang di dalam Hades, Allah yang telah menyatakan diri-Nya dalam daging, yang menghapus dosa dunia, dan mengaruniakan rahmat yang besar kepada kita.`
+    /* Kontakion Yohanes Pembaptis SENGAJA tidak ada di sini: teks mesin kacau dan teks Inggris belum tersedia.
+       Mengisinya dari ingatan akan menimpa redaksi API dengan teks asing. Menunggu teks Inggris dari Kakak. */
   },
   saintHymns: {
     'our-holy-mother-the-martyr-eugenia-and-those-with-her': {
@@ -140,7 +142,9 @@ const TERJ = {
       name: 'Telemakhos'
     },
     'john-the-baptist': {
-      name: 'Y.K. Yohanes Pembaptis'
+      name: 'Y.K. Yohanes Pembaptis',
+      troparion: `Dalam kenangan akan orang-orang benar terdapat pujian, tetapi kepadamu, ya Perintis, layak dipersembahkan anugerah-anugerah dari Tuhan; sebab engkau dianggap layak untuk memuliakan, di antara mereka yang lahir dari perempuan, Dia yang telah engkau beritakan; dan setelah menderita dengan penuh sukacita demi kebenaran, engkau memberitakan kepada mereka yang di dalam Hades, Allah yang telah menyatakan diri-Nya dalam daging, yang menghapus dosa dunia, dan mengaruniakan rahmat yang besar kepada kita.`
+      /* kontakion: BELUM diisi. Menunggu teks Inggris dari Kakak (santo.html?slug=john-the-baptist). */
     },
     'athanasius-of-attalia': {
       name: 'Athanasios dari Attalia'
