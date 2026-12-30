@@ -1,8 +1,9 @@
-/* Terjemahan manual (kurasi) GOI — Batch 3.
+/* Terjemahan manual (kurasi) GOI — Batch 4.
    Lapisan ini MENANG atas terjemahan otomatis (data/tr/) dan atas teks Inggris.
    Kunci hymns: slug API, atau kunci bentuk "kind|origin|title" untuk kidung Oktoechos tanpa slug.
    saintHymns: kidung yang menempel pada catatan orang kudus (origin "saint"), dikunci per slug.
-   feastHymns: kidung buku GOI untuk hari raya. readings: kunci = canonical_range. */
+   feastHymns: kidung buku GOI untuk hari raya. readings: kunci = canonical_range.
+   saints.name: nama peringatan; ringkasan: sinaksarion kurasi (kosong = pakai mesin). */
 const TERJ = {
   feasts: {
     pascha: {title: 'Paskah — Kebangkitan Kristus'},
@@ -48,6 +49,10 @@ const TERJ = {
       troparion: `Melalui kelahiran-Mu, ya Kristus, Allah kami, terang pengetahuan-Mu telah menyinari dunia! Dan oleh sebuah bintang, mereka yang menyembah bintang, diajarkan untuk menyembah-Mu, Sang Surya Kebenaran, dan mengenal Engkau, Sang Timur dari tempat tinggi. Ya Tuhan, kemuliaan bagi-Mu!`,
       kontakion: `Hari ini Sang Perawan memberi kelahiran secara nyata kepada Yang Tak Kelihatan, dan bumi mempersembahkan sebuah gua bagi Yang Tak Terhampiri. Para malaikat dan para gembala memuliakan Dia; Orang Majus berjalan bersama sebuah bintang, karena Anak yang baru lahir demi kita, Allah yang kekal.`
     }
+    /* theophany: BELUM diisi. Menunggu Kakak mengirim teks Inggris troparion
+       (slug theophany-troparion) dan kontakion (slug theophany-kontakion-crkvenikalendar)
+       dari kartu kidung tanggal 19 Januari 2027 dengan ?kurasi=1. Setelah itu saya
+       terjemahkan dan menambahkan blok theophany di sini. */
   },
   readings: {
     'JAS 1:1-1:18': 'Rabu pekan ke-31 setelah Pentakosta',
@@ -69,6 +74,27 @@ const TERJ = {
     'our-holy-father-nicolas-the-soldier': {
       name: 'Bapa Suci kami Nikolas Sang Prajurit, bekas panglima, rahib skima',
       ringkasan: `Nikolas adalah panglima pasukan di bawah kaisar Bizantium Nikeforus I; pada malam sebelum pertempuran ia menolak godaan putri pemilik penginapan, dan karena itu nyawanya diselamatkan ketika seluruh kawan-kawannya gugur. Sesudah itu ia meninggalkan dunia, bertapa di sebuah gua, dan menjadi rahib skima yang tiada hentinya mendoakan para prajuritnya yang gugur, hingga dikaruniai penglihatan rohani.`
+    },
+    'the-nativity-of-our-lord-and-god-and-saviour-jesus-christ': {
+      name: 'Kelahiran Tuhan dan Allah dan Juruselamat kita Yesus Kristus'
+    },
+    'anatole-kamensky-of-irkutsk': {
+      name: 'Anatolius (Kamensky) dari Irkutsk'
+    },
+    'joseph-betrothed': {
+      name: 'Yusuf Sang Mempelai'
+    },
+    'magi': {
+      name: 'Orang-Orang Majus'
+    },
+    'the-theophany': {
+      name: 'Teofani — Penyataan Tuhan'
+    },
+    'theophan-the-recluse': {
+      name: 'Teofan Sang Pertapa'
+    },
+    'peter-of-canterbury': {
+      name: 'Petrus dari Canterbury'
     }
   }
 };
