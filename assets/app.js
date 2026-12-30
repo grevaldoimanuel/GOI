@@ -63,6 +63,8 @@ const GOI = (() => {
     const T = (typeof TERJ !== 'undefined') ? TERJ : {};
     const K = (typeof KIDUNG !== 'undefined') ? KIDUNG : null;
     if (h.slug && T.hymns && T.hymns[h.slug]) return {text: T.hymns[h.slug], id: true};
+    if (h.saint_slug && T.saintHymns && T.saintHymns[h.saint_slug] && T.saintHymns[h.saint_slug][h.kind])
+      return {text: T.saintHymns[h.saint_slug][h.kind], id: true};
     const kk = kunciKidung(h);
     if (T.hymns && T.hymns[kk]) return {text: T.hymns[kk], id: true};
     if (T.feastHymns && day) {
