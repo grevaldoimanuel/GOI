@@ -101,7 +101,8 @@ const GOI = (() => {
     if (day.rank === 'great' || day.rank === 'pillar') lencana += `<span class="lencana raya">${day.rank === 'pillar' ? 'Paskah — Pesta segala pesta' : 'Hari Raya Agung'}</span>`;
     if (day.fast && day.fast !== 'none') lencana += `<span class="lencana puasa">${esc(puasaLabel(day))}</span>`;
     const tglGereja = day.church_day ? `${day.church_day} ${BULAN[(day.church_month||1)-1]} (kalender gereja/Julian)` : '';
-    return `<h2>${esc(day.title || 'Hari biasa')}</h2>
+    const jud = (window.__TRH && window.__TRH.t) || day.title || 'Hari biasa';
+    return `<h2>${esc(jud)}</h2>
       <div><b>${fmt(date)}</b>${tglGereja ? ' &middot; ' + tglGereja : ''}</div>
       <div style="margin-top:6px">${lencana}</div>`;
   }
@@ -120,12 +121,15 @@ const GOI = (() => {
     return {text: h.body || '', id: false};
   }
   
+  function kunciKidung(h) { return h.kind + '|' + (h.slug || (h.origin + '|' + (h.title || ''))); }
   function hymnCard(h, day) {
     const j = hymnText(h, day);
-    const judul = h.title || (h.kind === 'troparion' ? 'Apolitikion / Troparion' : h.kind === 'kontakion' ? 'Kontakion' : h.kind);
+    const tr = (!j.id && window.__TRH && window.__TRH.h) ? window.__TRH.h[kunciKidung(h)] : null;
+    const judul = (tr && tr.t) || h.title || (h.kind === 'troparion' ? 'Apolitikion / Troparion' : h.kind === 'kontakion' ? 'Kontakion' : h.kind);
+    const teks = (tr && tr.b) ? tr.b : j.text;
     const nada = h.tone ? `<span class="lencana">Irama ${h.tone}</span>` : '';
-    const ket = j.id ? '' : '<div class="inggris">Teks bahasa Inggris dari sumber; terjemahan Indonesia dapat ditambahkan pada data/terjemahan-id.js.</div>';
-    return `<h3>${esc(judul)} ${nada}</h3><div class="teks">${esc(j.text)}</div>${ket}`;
+    const ket = (j.id || tr) ? '' : '<div class="inggris">Teks bahasa Inggris dari sumber; terjemahan otomatis muncul setelah workflow Terjemah Otomatis berjalan.</div>';
+    return `<h3>${esc(judul)} ${nada}</h3><div class="teks">${esc(teks)}</div>${ket}`;
   }
   
   function renderHymns(mount, hymns, day, kind) {
@@ -135,9 +139,11 @@ const GOI = (() => {
   
   function readingCard(r) {
     const ref = refID(r);
+    const tr = (window.__TRH && window.__TRH.dm) ? window.__TRH.dm[r.canonical_range || ref] : null;
+    const ket = tr || r.description;
     const jenis = r.type === 'epistle' ? 'Pembacaan Surat Rasuliah' : r.type === 'gospel' ? 'Pembacaan Injil Suci' : r.type;
     return `<h3>${jenis}${r.set ? ' (set ' + r.set + ')' : ''}</h3>
-      <div class="teks"><b>${esc(ref)}</b> <span class="lencana">Alkitab</span>${r.description ? '<br><span class="rubrik">' + esc(r.description) + '</span>' : ''}</div>
+      <div class="teks"><b>${esc(ref)}</b>${ket ? '<br><span class="rubrik">' + esc(ket) + '</span>' : ''}</div>
       ${bacaanHTML(r.canonical_range)}`;
   }
   
@@ -150,17 +156,28 @@ const GOI = (() => {
     const slugs = (day.saints || []).slice(0, 8);
     if (!slugs.length) { mount.innerHTML = '<p class="muat">Tidak ada peringatan orang kudus khusus.</p>'; return; }
     const T = (typeof TERJ !== 'undefined' && TERJ.saints) ? TERJ.saints : {};
+    const B = (window.__TRH && window.__TRH.s) ? window.__TRH.s : {};
+    const tgl = window.__TRDATE || '';
+    const tautan = s => `santo.html?slug=${encodeURIComponent(s)}${tgl ? '&date=' + tgl : ''}`;
     const out = [];
     for (const s of slugs) {
+      const tr = B[s];
+      if (tr && tr.n) {
+        const ringkas = (T[s] && T[s].ringkasan) || (tr.l ? tr.l.split('\n')[0].slice(0, 260) + '…' : '');
+        out.push(`<div class="santo"><div><b><a href="${tautan(s)}">${esc(tr.n)}</a></b>
+          ${tr.r ? `<span class="lencana">${esc(tr.r)}</span>` : ''}
+          <div>${esc(ringkas)}</div></div></div>`);
+        continue;
+      }
       try {
-        const st = await api('/saints/' + s, {lang:'en'});
+        const st = await api('/saints/' + s, { lang: 'en' });
         const nama = (T[s] && T[s].name) || st.name;
         const ringkas = (T[s] && T[s].ringkasan) || (st.life ? st.life.split('\n')[0].slice(0, 260) + '…' : '');
         out.push(`<div class="santo">${st.icon_url ? `<img src="${st.icon_url}" alt="">` : ''}
-          <div><b><a href="santo.html?slug=${encodeURIComponent(s)}">${esc(nama)}</a></b>
+          <div><b><a href="${tautan(s)}">${esc(nama)}</a></b>
           ${st.rank_label ? `<span class="lencana">${esc(st.rank_label)}</span>` : ''}
           <div>${esc(ringkas)}</div>
-          ${T[s] && T[s].ringkasan ? '' : '<div class="inggris">Ringkasan bahasa Inggris; klik untuk riwayat lengkap.</div>'}</div></div>`);
+          ${T[s] && T[s].ringkasan ? '' : '<div class="inggris">Ringkasan bahasa Inggris; terjemahan otomatis muncul setelah workflow berjalan.</div>'}</div></div>`);
       } catch (e) {}
     }
     mount.innerHTML = out.join('') || '<p class="muat">Data orang kudus belum tersedia.</p>';
@@ -181,6 +198,8 @@ const GOI = (() => {
     let day = null, hymns = {hymns:[]}, readings = {data:[]};
     try { [day, hymns, readings] = await Promise.all([getDay(date), getHymns(date), getReadings(date)]); }
     catch (e) { mount.innerHTML = '<p class="muat">Gagal memuat data harian dari API. Periksa koneksi, lalu muat ulang halaman.</p>'; return; }
+    window.__TRDATE = date;
+    window.__TRH = (typeof TR !== 'undefined') ? await TR.hari(date) : null;
     const parts = [];
     parts.push(`<div class="kartu"><h2>${esc(svc.judul)}</h2><div>${fmt(date)} — ${esc(day.title || '')}</div>
       ${svc.pdf ? `<p><a class="tombol" href="${svc.pdf}" target="_blank" rel="noopener">Buku ibadah lengkap (PDF)</a></p>` : ''}
