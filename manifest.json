@@ -1,0 +1,27 @@
+{
+  "name": "Gereja Orthodox Indonesia",
+  "short_name": "GOI",
+  "description": "Pegangan ibadah harian Gereja Orthodox Indonesia — Yurisdiksi Genuine Greek Orthodox Church, Kalender Julian",
+  "start_url": "/GOI/",
+  "scope": "/GOI/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d2430",
+  "theme_color": "#1d2430",
+  "lang": "id",
+  "categories": ["books", "education"],
+  "icons": [
+    {
+      "src": "assets/logo-goi.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/logo-goi.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
