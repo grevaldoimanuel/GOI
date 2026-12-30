@@ -17,19 +17,22 @@ document.getElementById('nav').innerHTML = GOI.nav('');
 document.getElementById('footer').innerHTML = GOI.footer;
 (async () => {
   const slug = GOI.qs('slug');
+  const tgl = GOI.qs('date') || GOI.todayISO();
+  const bund = await TR.hari(tgl);
+  const tr = bund && bund.s && bund.s[slug] ? bund.s[slug] : null;
   const isi = document.getElementById('isi');
   if (!slug) { isi.innerHTML = '<p>Pilih orang kudus dari Beranda atau Kalender.</p>'; return; }
   try {
     const st = await GOI.api('/saints/' + slug, {lang:'en'});
     const T = (TERJ.saints && TERJ.saints[slug]) || {};
-    const nama = T.name || st.name;
+    const nama = (TERJ.saints && TERJ.saints[slug] && TERJ.saints[slug].name) || (tr && tr.n) || st.name;
     const tgl = (st.commemorations || []).map(c => `${c.day}/${c.month} (kalender gereja)`).join(', ');
     isi.innerHTML = `<div class="kartu"><h2>${GOI.esc(nama)}</h2>
-      ${st.rank_label ? `<span class="lencana">${GOI.esc(st.rank_label)}</span>` : ''}
+      ${st.rank_label ? `<span class="lencana">${GOI.esc(((tr && tr.r) || st.rank_label))}</span>` : ''}
       ${st.icon_url ? `<p><img src="${st.icon_url}" alt="" style="max-width:220px;border-radius:8px"></p>` : ''}
       <div class="teks"><b>Peringatan:</b> ${GOI.esc(tgl)}</div>
       ${T.ringkasan ? '<h3>Sinaksarion (Indonesia)</h3>' + GOI.md(T.ringkasan) : ''}
-      ${st.life ? '<h3>Riwayat (bahasa Inggris)</h3>' + GOI.md(st.life) : ''}
+            ${tr && tr.l ? '<h3>Sinaksarion (terjemahan otomatis)</h3>' + GOI.md(tr.l) : (st.life ? '<h3>Riwayat (bahasa Inggris)</h3>' + GOI.md(st.life) : '')}
       ${st.troparion ? '<h3>Troparion</h3><div class="teks">' + GOI.esc(st.troparion) + '</div>' : ''}
       ${st.kontakion ? '<h3>Kontakion</h3><div class="teks">' + GOI.esc(st.kontakion) + '</div>' : ''}
       <p><a class="tombol" target="_blank" rel="noopener" href="https://www.google.com/search?q=site%3Agerejaorthodox.id+${encodeURIComponent(nama)}">Cari sinaksarion Indonesia di gerejaorthodox.id</a></p>
