@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kalender Gereja — GOI</title>
+<link rel="icon" type="image/jpeg" href="assets/logo-goi.jpg">
 <link rel="apple-touch-icon" href="assets/logo-goi.jpg">
 <link rel="manifest" href="/GOI/manifest.json">
 <meta name="theme-color" content="#1d2430">
@@ -28,8 +30,8 @@
 <div id="footer"></div>
 <script src="assets/tr.js"></script>
 <script src="assets/app.js"></script>
-<script src="assets/alkitab"></script>
 <script src="assets/tema.js"></script>
+<script src="assets/pwa.js"></script>
 <script>
 document.getElementById('nav').innerHTML = GOI.nav('kalender.html');
 document.getElementById('footer').innerHTML = GOI.footer;
@@ -44,11 +46,11 @@ async function gambar() {
   grid.innerHTML = GOI.HARI.map(h => `<div class="kepala">${h.slice(0,3)}</div>`).join('') + '<div class="muat" style="grid-column:1/-1">Memuat…</div>';
   try {
     const days = await GOI.api('/calendar/range', {start, end, system:GOI.SYS, jurisdiction:GOI.JUR, lang:'en', text_relevance:false});
+    const TB = (typeof TR !== 'undefined') ? await TR.bulan(y + '-' + pad(m+1)) : null;
     const kosong = new Date(y, m, 1).getDay();
     let html = GOI.HARI.map(h => `<div class="kepala">${h.slice(0,3)}</div>`).join('');
     for (let i = 0; i < kosong; i++) html += '<div></div>';
     const ini = GOI.todayISO();
-    const TB = await TR.bulan(y + '-' + pad(m + 1));
     for (const d of days) {
       const jud = (TB && TB[d.date]) || d.title || '';
       const raya = d.rank === 'great' || d.rank === 'pillar';
@@ -64,6 +66,5 @@ document.getElementById('prev').onclick = () => { cur.setMonth(cur.getMonth()-1)
 document.getElementById('next').onclick = () => { cur.setMonth(cur.getMonth()+1); gambar(); };
 gambar();
 </script>
- <script src="assets/pwa.js"></script>
 </body>
 </html>
