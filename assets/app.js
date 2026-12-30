@@ -89,6 +89,9 @@ const GOI = (() => {
     const teks = (tr && tr.b) ? tr.b : j.text;
     const nada = h.tone ? '<span class="lencana">Irama ' + h.tone + '</span>' : '';
     const ket = (j.id || tr) ? '' : '<div class="inggris">Teks bahasa Inggris dari sumber; terjemahan otomatis muncul setelah workflow Terjemah Otomatis selesai.</div>';
+    const kurasi = location.search.includes('kurasi=1');
+    const kk2 = kunciKidung(h);
+    const kunci = kurasi ? `<div class="inggris kunci-kurasi" data-kunci="${esc(kk2)}">kunci kurasi: ${esc(kk2)}${h.slug ? ' &middot; slug: ' + esc(h.slug) : ''}</div>` : '';
     return '<h3>' + esc(judul) + ' ' + nada + '</h3><div class="teks">' + esc(teks) + '</div>' + ket;
   }
   function renderHymns(mount, hymns, day, kind) {
@@ -199,5 +202,30 @@ const GOI = (() => {
       '<div class="tautan">' + items.map(it => '<a href="' + it[0] + '" class="' + (it[0] === aktif ? 'aktif' : '') + '">' + it[1] + '</a>').join('') + '</div></nav>';
   }
   const footer = '<footer>Teks liturgi Indonesia: terjemahan Archimandrit Romo Daniel B.D. Byantoro, sebagaimana diterbitkan <a href="https://gerejaorthodox.id/" target="_blank" rel="noopener">gerejaorthodox.id</a>. Data harian: <a href="https://orthodoxatlas.org/" target="_blank" rel="noopener">Orthodox Atlas API</a> (Ponomar Project, Orthocal, OrthodoxWiki). Teks Alkitab TB: &copy; Lembaga Alkitab Indonesia, via cermin bolls.life. Terjemahan otomatis: DeepL.</footer>';
-  return {api, todayISO, fmt, qs, esc, md, refID, bacaanHTML, getDay, getHymns, getReadings, headerDay, kunciKidung, renderHymns, renderReadings, renderSaints, renderService, hymnCard, readingCard, nav, footer, HARI, BULAN, PUASA, MUSIM, SYS, JUR};
+  /* Alat bantu kurasi: tombol salin semua kunci, hanya aktif dengan ?kurasi=1 */
+  if (location.search.includes('kurasi=1')) {
+    const pasangTombol = () => {
+      if (document.getElementById('salin-kunci')) return;
+      const b = document.createElement('button');
+      b.id = 'salin-kunci'; b.type = 'button';
+      b.textContent = 'Salin semua kunci hari ini';
+      b.style.cssText = 'position:fixed;bottom:24px;left:24px;z-index:9999;padding:10px 16px;border:none;border-radius:24px;background:#8b1e1e;color:#fff;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)';
+      b.onclick = () => {
+        const baris = [];
+        document.querySelectorAll('.kunci-kurasi').forEach(d => baris.push('HYMN\t' + d.dataset.kunci));
+        document.querySelectorAll('a[href*="santo.html?slug="]').forEach(a => {
+          const m = a.getAttribute('href').match(/slug=([^&]+)/);
+          if (m) baris.push('SAINT\t' + decodeURIComponent(m[1]));
+        });
+        const teks = baris.join('\n') || '(tidak ada kunci pada halaman ini)';
+        (navigator.clipboard ? navigator.clipboard.writeText(teks) : Promise.reject())
+          .then(() => { b.textContent = 'Tersalin (' + baris.length + ' kunci)'; })
+          .catch(() => { prompt('Salin manual:', teks); });
+      };
+      document.body.appendChild(b);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pasangTombol);
+    else setTimeout(pasangTombol, 800);
+  }
+   return {api, todayISO, fmt, qs, esc, md, refID, bacaanHTML, getDay, getHymns, getReadings, headerDay, kunciKidung, renderHymns, renderReadings, renderSaints, renderService, hymnCard, readingCard, nav, footer, HARI, BULAN, PUASA, MUSIM, SYS, JUR};
 })();
