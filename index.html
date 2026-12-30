@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gereja Orthodox Indonesia — Beranda</title>
+<link rel="icon" type="image/jpeg" href="assets/logo-goi.jpg">
+<link rel="apple-touch-icon" href="assets/logo-goi.jpg">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -29,7 +31,6 @@
 <script src="data/kidung-id.js"></script>
 <script src="data/terjemahan-id.js"></script>
 <script src="data/alkitab-id.js"></script>
-<script src="assets/alkitab.js"></script>
 <script src="assets/tr.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/ayat.js"></script>
@@ -40,13 +41,14 @@ document.getElementById('footer').innerHTML = GOI.footer;
 (async () => {
   const date = GOI.qs('date') || GOI.todayISO();
   try {
-    const [day, hymns, readings] = await Promise.all([GOI.getDay(date), GOI.getHymns(date), GOI.getReadings(date)]);
-    window.__TRH = await TR.hari(date); window.__TRDATE = date;
-    document.getElementById('hari-ini').innerHTML = GOI.headerDay(day, date) +
-      `<p style="margin-top:10px"><a class="tombol" href="liturgi.html?date=${date}">Buka Liturgi hari ini</a> <a class="tombol" href="kalender.html">Kalender</a></p>`;
-    GOI.renderReadings(document.getElementById('bacaan'), readings.data || []);
-    GOI.renderHymns(document.getElementById('kidung'), hymns.hymns || [], day);
-    await GOI.renderSaints(document.getElementById('santo'), day);
+    const res = await Promise.all([GOI.getDay(date), GOI.getHymns(date), GOI.getReadings(date)]);
+    window.__TRH = (typeof TR !== 'undefined') ? await TR.hari(date) : null;
+    window.__TRDATE = date;
+    document.getElementById('hari-ini').innerHTML = GOI.headerDay(res[0], date) +
+      '<p style="margin-top:10px"><a class="tombol" href="liturgi.html?date=' + date + '">Buka Liturgi hari ini</a> <a class="tombol" href="kalender.html">Kalender</a></p>';
+    GOI.renderReadings(document.getElementById('bacaan'), res[2].data || []);
+    GOI.renderHymns(document.getElementById('kidung'), res[1].hymns || [], res[0]);
+    await GOI.renderSaints(document.getElementById('santo'), res[0]);
   } catch (e) {
     document.getElementById('hari-ini').innerHTML = '<p class="muat">Gagal memuat data harian. Periksa koneksi internet lalu muat ulang halaman.</p>';
   }
