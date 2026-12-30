@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hari Raya Gereja — GOI</title>
+<link rel="icon" type="image/jpeg" href="assets/logo-goi.jpg">
 <link rel="apple-touch-icon" href="assets/logo-goi.jpg">
 <link rel="manifest" href="/GOI/manifest.json">
 <meta name="theme-color" content="#1d2430">
@@ -25,8 +27,8 @@
 <script src="data/terjemahan-id.js"></script>
 <script src="assets/tr.js"></script>
 <script src="assets/app.js"></script>
-<script src="assets/ayat"></script>
 <script src="assets/tema.js"></script>
+<script src="assets/pwa.js"></script>
 <script>
 document.getElementById('nav').innerHTML = GOI.nav('perayaan.html');
 document.getElementById('footer').innerHTML = GOI.footer;
@@ -39,27 +41,29 @@ const URUT = ['pascha','nativity','theophany','presentation','annunciation','pal
       GOI.api('/feasts', {lang:'en', limit:100}),
       GOI.api('/calendar/range', {start:`${y}-01-01`, end:`${y}-12-31`, system:GOI.SYS, jurisdiction:GOI.JUR, lang:'en', text_relevance:false})
     ]);
+    window.__TRF = (typeof TR !== 'undefined') ? await TR.perayaan() : null;
     const peta = {};
     for (const d of days) for (const f of (d.feasts || [])) (peta[f] = peta[f] || []).push(d);
     const bySlug = Object.fromEntries(feasts.data.map(f => [f.slug, f]));
-    window.__TRF = await TR.perayaan();
+    const judulOf = s =>
+      (typeof TERJ !== 'undefined' && TERJ.feasts[s] && TERJ.feasts[s].title) ||
+      (window.__TRF && __TRF[s] && __TRF[s].t) ||
+      (bySlug[s] ? bySlug[s].title : s);
     const baris = f => {
-    const judul = (TERJ.feasts[f] && TERJ.feasts[f].title) || (window.__TRF && __TRF[f] && __TRF[f].t) || (bySlug[f] ? bySlug[f].title : f);
       const tgl = (peta[f] || []).map(d =>
         `<a class="tombol" href="liturgi.html?ibadah=krisostomos&date=${d.date}">${GOI.fmt(d.date)}</a>
          <span class="rubrik">tanggal gereja: ${d.church_day}/${d.church_month} (Julian)</span>`).join('<br>');
-      return `<h3>${GOI.esc(judul)}</h3><div>${tgl || '<span class="muat">tanggal belum tersedia untuk tahun ini</span>'}</div>`;
+      return `<h3>${GOI.esc(judulOf(f))}</h3><div>${tgl || '<span class="muat">tanggal belum tersedia untuk tahun ini</span>'}</div>`;
     };
     document.getElementById('daftar').innerHTML = URUT.filter(f => bySlug[f] || peta[f]).map(baris).join('');
     document.getElementById('lain').innerHTML = feasts.data.filter(f => !URUT.includes(f.slug)).map(f => {
       const tgl = (peta[f.slug] || []).map(d => `<a href="index.html?date=${d.date}">${GOI.fmt(d.date)}</a>`).join(', ');
-      return `<div class="teks"><b>${GOI.esc((window.__TRF && __TRF[f.slug] && __TRF[f.slug].t) || f.title)}</b>${tgl ? ' — ' + tgl : ''}</div>`;
+      return `<div class="teks"><b>${GOI.esc(judulOf(f.slug))}</b>${tgl ? ' — ' + tgl : ''}</div>`;
     }).join('');
   } catch (e) {
     document.getElementById('daftar').innerHTML = '<p class="muat">Gagal memuat data hari raya.</p>';
   }
 })();
 </script>
-<script src="assets/pwa.js"></script>
 </body>
 </html>
