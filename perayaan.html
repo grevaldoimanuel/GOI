@@ -36,8 +36,9 @@ const URUT = ['pascha','nativity','theophany','presentation','annunciation','pal
     const peta = {};
     for (const d of days) for (const f of (d.feasts || [])) (peta[f] = peta[f] || []).push(d);
     const bySlug = Object.fromEntries(feasts.data.map(f => [f.slug, f]));
+    window.__TRF = await TR.perayaan();
     const baris = f => {
-      const judul = (TERJ.feasts[f] && TERJ.feasts[f].title) || (bySlug[f] ? bySlug[f].title : f);
+    const judul = (TERJ.feasts[f] && TERJ.feasts[f].title) || (window.__TRF && __TRF[f] && __TRF[f].t) || (bySlug[f] ? bySlug[f].title : f);
       const tgl = (peta[f] || []).map(d =>
         `<a class="tombol" href="liturgi.html?ibadah=krisostomos&date=${d.date}">${GOI.fmt(d.date)}</a>
          <span class="rubrik">tanggal gereja: ${d.church_day}/${d.church_month} (Julian)</span>`).join('<br>');
@@ -46,7 +47,7 @@ const URUT = ['pascha','nativity','theophany','presentation','annunciation','pal
     document.getElementById('daftar').innerHTML = URUT.filter(f => bySlug[f] || peta[f]).map(baris).join('');
     document.getElementById('lain').innerHTML = feasts.data.filter(f => !URUT.includes(f.slug)).map(f => {
       const tgl = (peta[f.slug] || []).map(d => `<a href="index.html?date=${d.date}">${GOI.fmt(d.date)}</a>`).join(', ');
-      return `<div class="teks"><b>${GOI.esc(f.title)}</b>${tgl ? ' — ' + tgl : ''}</div>`;
+      return `<div class="teks"><b>${GOI.esc((window.__TRF && __TRF[f.slug] && __TRF[f.slug].t) || f.title)}</b>${tgl ? ' — ' + tgl : ''}</div>`;
     }).join('');
   } catch (e) {
     document.getElementById('daftar').innerHTML = '<p class="muat">Gagal memuat data hari raya.</p>';
