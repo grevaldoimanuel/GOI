@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pustaka Ibadah & Doa — GOI</title>
+<link rel="icon" type="image/jpeg" href="assets/logo-goi.jpg">
 <link rel="apple-touch-icon" href="assets/logo-goi.jpg">
 <link rel="manifest" href="/GOI/manifest.json">
 <meta name="theme-color" content="#1d2430">
@@ -22,17 +24,16 @@
    <input type="date" id="tanggal">
    <button id="tampil">Buka</button>
   </div>
-  <div class="catatan">Teks pada halaman ini berasal dari Orthodox Atlas dan saat ini berbahasa Inggris (bahasa Indonesia belum tersedia di API). Untuk Liturgi, Tipika, dan Paraklisis berbahasa Indonesia, gunakan menu <a href="liturgi.html">Liturgi & Ibadah</a>.</div>
+  <div class="catatan">Teks pada halaman ini berasal dari Orthodox Atlas dan saat ini berbahasa Inggris (bahasa Indonesia belum tersedia di API); judulnya sudah diterjemahkan otomatis bila workflow Terjemah Otomatis sudah berjalan. Untuk Liturgi, Tipika, dan Paraklisis berbahasa Indonesia, gunakan menu <a href="liturgi.html">Liturgi & Ibadah</a>.</div>
  </div>
  <div id="isi"></div>
 </main>
 <div id="footer"></div>
-<script src="data/alkitab-id.js"></script>
-<script src="assets/alkitab.js"></script>
 <script src="assets/tr.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/ayat.js"></script>
 <script src="assets/tema.js"></script>
+<script src="assets/pwa.js"></script>
 <script>
 document.getElementById('nav').innerHTML = GOI.nav('pustaka.html');
 document.getElementById('footer').innerHTML = GOI.footer;
@@ -40,8 +41,8 @@ const jenis = document.getElementById('dok');
 document.getElementById('tanggal').value = GOI.todayISO();
 async function daftar() {
   const t = document.getElementById('jenis').value;
+  window.__TRP = window.__TRP || ((typeof TR !== 'undefined') ? await TR.pustaka() : null);
   const r = await GOI.api('/documents', {type:t, lang:'en', limit:500});
-  window.__TRP = window.__TRP || await TR.pustaka();
   jenis.innerHTML = r.data.map(d => `<option value="${d.slug}">${GOI.esc((window.__TRP && __TRP[d.slug] && __TRP[d.slug].t) || d.title)}</option>`).join('');
 }
 async function buka() {
@@ -52,13 +53,14 @@ async function buka() {
     let doc;
     if (t === 'service') doc = await GOI.api(`/day/${date}/services/${slug}`, {system:GOI.SYS, jurisdiction:GOI.JUR, lang:'en'});
     else doc = await GOI.api(`/documents/${t}/${slug}`, {lang:'en'});
-    const out = [`<div class="kartu"><h2>${GOI.esc((window.__TRP && __TRP[slug] && __TRP[slug].t) || doc.title)}</h2>${GOI.md((window.__TRP && __TRP[slug] && __TRP[slug].d) || doc.description || '')}<div class="inggris">Bahasa Inggris; bagian harian terisi otomatis untuk tanggal ${GOI.fmt(date)}.</div></div>`];
+    const trD = (window.__TRP && __TRP[slug]) || null;
+    const out = [`<div class="kartu"><h2>${GOI.esc((trD && trD.t) || doc.title)}</h2>${GOI.md((trD && trD.d) || doc.description || '')}<div class="inggris">Bahasa Inggris; bagian harian terisi otomatis untuk tanggal ${GOI.fmt(date)}.</div></div>`];
     for (const s of (doc.sections || [])) {
       let b = `<div class="kartu">${s.title ? '<h2>' + GOI.esc(s.title) + '</h2>' : ''}${s.body ? GOI.md(s.body) : ''}`;
       for (const h of (s.hymns || [])) b += `<h3>${GOI.esc(h.title || h.kind)}${h.tone ? ' (Irama ' + h.tone + ')' : ''}</h3><div class="teks">${GOI.esc(h.body)}</div>`;
       for (const r of (s.readings || [])) {
         const ref = GOI.refID(r);
-         b += `<h3>${GOI.esc(r.type)}</h3><div class="teks"><b>${GOI.esc(ref)}</b> <span class="lencana">PBTB2</span></div>` + GOI.bacaanHTML(r.canonical_range);
+        b += `<h3>${GOI.esc(r.type)}</h3><div class="teks"><b>${GOI.esc(ref)}</b> <span class="lencana">Alkitab</span></div>` + GOI.bacaanHTML(r.canonical_range);
         if (r.verses && r.verses.length) b += `<details><summary>Teks Inggris</summary><div class="teks">${GOI.esc(r.verses.map(v => v.text).join(' '))}</div></details>`;
       }
       out.push(b + '</div>');
@@ -70,6 +72,5 @@ document.getElementById('jenis').onchange = daftar;
 document.getElementById('tampil').onclick = buka;
 daftar().then(buka);
 </script>
-<script src="assets/pwa.js"></script>
 </body>
 </html>
