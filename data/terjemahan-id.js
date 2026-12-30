@@ -1,9 +1,12 @@
-/* Terjemahan manual (kurasi) GOI — Batch 4.
+/* Terjemahan manual (kurasi) GOI — Batch 5.
    Lapisan ini MENANG atas terjemahan otomatis (data/tr/) dan atas teks Inggris.
    Kunci hymns: slug API, atau kunci bentuk "kind|origin|title" untuk kidung Oktoechos tanpa slug.
    saintHymns: kidung yang menempel pada catatan orang kudus (origin "saint"), dikunci per slug.
-   feastHymns: kidung buku GOI untuk hari raya. readings: kunci = canonical_range.
-   saints.name: nama peringatan; ringkasan: sinaksarion kurasi (kosong = pakai mesin). */
+   feastHymns: kidung hari raya, dicocokkan lewat feast_slug / awalan slug kidung.
+     - nativity  : kutipan teks buku GOI (lampiran Natal, Senja Agung, Purna Bujana).
+     - theophany : TERJEMAHAN KURASI dari teks Inggris (lampiran tidak memuat Teofani);
+                   bila paroki punya redaksi resmi, kirimkan dan teks itu yang akan menang.
+   readings: kunci = canonical_range. saints.name: nama peringatan; ringkasan: sinaksarion kurasi. */
 const TERJ = {
   feasts: {
     pascha: {title: 'Paskah — Kebangkitan Kristus'},
@@ -48,11 +51,11 @@ const TERJ = {
     nativity: {
       troparion: `Melalui kelahiran-Mu, ya Kristus, Allah kami, terang pengetahuan-Mu telah menyinari dunia! Dan oleh sebuah bintang, mereka yang menyembah bintang, diajarkan untuk menyembah-Mu, Sang Surya Kebenaran, dan mengenal Engkau, Sang Timur dari tempat tinggi. Ya Tuhan, kemuliaan bagi-Mu!`,
       kontakion: `Hari ini Sang Perawan memberi kelahiran secara nyata kepada Yang Tak Kelihatan, dan bumi mempersembahkan sebuah gua bagi Yang Tak Terhampiri. Para malaikat dan para gembala memuliakan Dia; Orang Majus berjalan bersama sebuah bintang, karena Anak yang baru lahir demi kita, Allah yang kekal.`
+    },
+    theophany: {
+      troparion: `Ya Tuhan, ketika Engkau dibaptis di sungai Yordan, penyembahan kepada Sang Tritunggal telah dinyatakan. Sebab suara Sang Bapa memberi kesaksian tentang Engkau, seraya memanggil-Mu yang terkasih; dan Sang Roh, dalam rupa burung dara, meneguhkan kepastian firman-Nya. Kemuliaan bagi-Mu, ya Kristus Allah kami, yang telah menampakkan diri dan menerangi dunia.`,
+      kontakion: `Hari ini Engkau telah menampakkan diri kepada dunia, dan terang-Mu, ya Tuhan, telah membekas pada kami, seraya dengan pengertian yang lebih penuh kami mengidung kepada-Mu: 'Engkau telah datang, Engkau telah dinyatakan, ya Terang yang tak terhampiri.'`
     }
-    /* theophany: BELUM diisi. Menunggu Kakak mengirim teks Inggris troparion
-       (slug theophany-troparion) dan kontakion (slug theophany-kontakion-crkvenikalendar)
-       dari kartu kidung tanggal 19 Januari 2027 dengan ?kurasi=1. Setelah itu saya
-       terjemahkan dan menambahkan blok theophany di sini. */
   },
   readings: {
     'JAS 1:1-1:18': 'Rabu pekan ke-31 setelah Pentakosta',
