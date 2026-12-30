@@ -65,6 +65,14 @@ const GOI = (() => {
     if (h.slug && T.hymns && T.hymns[h.slug]) return {text: T.hymns[h.slug], id: true};
     const kk = kunciKidung(h);
     if (T.hymns && T.hymns[kk]) return {text: T.hymns[kk], id: true};
+    if (T.feastHymns && day) {
+      for (const f of (day.feasts || [])) {
+        const fh = T.feastHymns[f];
+        if (!fh || !fh[h.kind]) continue;
+        const milik = (h.feast_slug === f) || (h.slug && h.slug.indexOf(f + '-') === 0);
+        if (milik) return {text: fh[h.kind], id: true};
+      }
+    }
     if (K && day && day.weekday === 0 && day.tone) {
       if (h.kind === 'troparion' && h.origin === 'octoechos' && K.apolitikion[day.tone])
         return {text: K.apolitikion[day.tone] + '\n\nKemuliaan bagi Sang Bapa, dan Sang Putra, serta Sang Roh Kudus, sekarang dan selalu, serta sepanjang segala abad. Amin.\n\nTheotokion:\n' + K.teotokion[day.tone], id: true};
@@ -95,7 +103,8 @@ const GOI = (() => {
     const ref = refID(r);
     const T = trHari();
     const tr = (T && T.dm) ? T.dm[r.canonical_range || ref] : null;
-    const ket = tr || r.description;
+    const M = (typeof TERJ !== 'undefined' && TERJ.readings) ? TERJ.readings : {};
+    const ket = M[r.canonical_range] || tr || r.description;
     const jenis = r.type === 'epistle' ? 'Pembacaan Surat Rasuliah' : r.type === 'gospel' ? 'Pembacaan Injil Suci' : r.type;
     return '<h3>' + jenis + (r.set ? ' (set ' + r.set + ')' : '') + '</h3>' +
       '<div class="teks"><b>' + esc(ref) + '</b> <span class="lencana">Alkitab</span>' + (ket ? '<br><span class="rubrik">' + esc(ket) + '</span>' : '') + '</div>' +
