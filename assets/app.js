@@ -67,16 +67,8 @@ const GOI = (() => {
       return {text: T.saintHymns[h.saint_slug][h.kind], id: true};
     const kk = kunciKidung(h);
     if (T.hymns && T.hymns[kk]) return {text: T.hymns[kk], id: true};
-    if (T.feastHymns && day) {
-      for (const f of (day.feasts || [])) {
-        const fh = T.feastHymns[f];
-        if (!fh || !fh[h.kind]) continue;
-        const milik = (h.feast_slug === f) || (h.slug && h.slug.indexOf(f + '-') === 0);
-        if (milik) return {text: fh[h.kind], id: true};
-      }
-    }
-    if (T.feastHymns && day) {
-      for (const f of (day.feasts || [])) {
+    if (T.feastHymns) {
+      for (const f in T.feastHymns) {
         const fh = T.feastHymns[f];
         if (!fh || !fh[h.kind]) continue;
         const milik = (h.feast_slug === f) || (h.slug && h.slug.indexOf(f + '-') === 0);
