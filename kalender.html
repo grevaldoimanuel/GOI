@@ -42,12 +42,14 @@ async function gambar() {
     let html = GOI.HARI.map(h => `<div class="kepala">${h.slice(0,3)}</div>`).join('');
     for (let i = 0; i < kosong; i++) html += '<div></div>';
     const ini = GOI.todayISO();
+    const TB = await TR.bulan(y + '-' + pad(m + 1));
     for (const d of days) {
+      const jud = (TB && TB[d.date]) || d.title || '';
       const raya = d.rank === 'great' || d.rank === 'pillar';
       const puasa = d.fast && d.fast !== 'none';
       const cls = 'sel' + (raya ? ' raya' : puasa ? ' puasa' : '') + (d.date === ini ? ' ini' : '');
-      html += `<div class="${cls}" onclick="location.href='index.html?date=${d.date}'" title="${GOI.esc(d.title || '')}">
-        <div class="tgl">${+d.date.slice(8)}</div><div>${GOI.esc((d.title || '').slice(0, 40))}</div></div>`;
+      html += `<div class="${cls}" onclick="location.href='index.html?date=${d.date}'" title="${GOI.esc(jud)}">
+        <div class="tgl">${+d.date.slice(8)}</div><div>${GOI.esc(jud.slice(0, 40))}</div></div>`;
     }
     grid.innerHTML = html;
   } catch (e) { grid.innerHTML = '<div class="muat" style="grid-column:1/-1">Gagal memuat kalender.</div>'; }
