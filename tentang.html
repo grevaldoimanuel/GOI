@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tentang — GOI</title>
+<link rel="icon" type="image/jpeg" href="assets/logo-goi.jpg">
 <link rel="apple-touch-icon" href="assets/logo-goi.jpg">
 <link rel="manifest" href="/GOI/manifest.json">
 <meta name="theme-color" content="#1d2430">
@@ -16,22 +18,24 @@
 <main>
  <div class="kartu">
   <h2>Tentang Situs Ini</h2>
-  <div class="teks">Situs ini adalah pegangan ibadah harian umat Gereja Orthodox Indonesia (GOI), yurisdiksi Gereja Orthodox Yunani Sejati (Genuine Greek Orthodox Church), yang memakai kalender Julian (kalender lama). Bacaan Epistel dan Injil, Irama, peringatan orang kudus, apolitikion, kontakion, serta ketentuan puasa diperbarui otomatis setiap hari menurut tanggal.</div>
+  <div class="teks">Situs ini adalah pegangan ibadah harian umat Gereja Orthodox Indonesia (GOI), yurisdiksi Gereja Orthodox Yunani Sejati (Genuine Greek Orthodox Church), yang memakai kalender Julian (kalender lama). Bacaan Epistel dan Injil, Irama, peringatan orang kudus, apolitikion, kontakion, serta ketentuan puasa diperbarui otomatis setiap hari menurut tanggal. Ayat Kitab Suci dibaca langsung di halaman ini dalam Terjemahan Baru.</div>
   <h3>Sumber dan Atribusi</h3>
-  <div class="teks">1. Teks liturgi Indonesia: terjemahan Archimandrit Romo Daniel B.D. Byantoro, sebagaimana diterbitkan gerejaorthodox.id (editor Romo Yakobus, 2021).
+  <div class="teks">1. Teks liturgi Indonesia: terjemahan Archimandrit Romo Daniel B.D. Byantoro, sebagaimana diterbitkan gerejaorthodox.id (editor Romo Yakobus, 2021), dipublikasikan dengan izin.
 2. Data kalender, leksionari, dan kidung harian: Orthodox Atlas API (orthodoxatlas.org), dengan sumber Ponomar Project, Orthocal, dan OrthodoxWiki sesuai lisensi masing-masing.
-3. Teks Alkitab bahasa Indonesia ditautkan ke Alkitab SABDA (Lembaga Alkitab Indonesia); situs ini tidak menyalin teks Terjemahan Baru.</div>
+3. Teks Alkitab Terjemahan Baru: © Lembaga Alkitab Indonesia, diambil langsung dari cermin bolls.life pada saat tombol baca ditekan.
+4. Terjemahan otomatis data harian: DeepL, disimpan sebagai berkas statis di repositori ini.</div>
   <h3>Catatan</h3>
   <div class="teks">Situs ini adalah alat bantu. Pelaksanaan ibadah di paroki tetap mengikuti buku ibadah resmi dan arahan Romo yang melayani. Situs resmi gereja: <a href="https://gerejaorthodox.id/" target="_blank" rel="noopener">gerejaorthodox.id</a>.</div>
  </div>
 </main>
 <div id="footer"></div>
+<script src="assets/tr.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/tema.js"></script>
+<script src="assets/pwa.js"></script>
 <script>
 document.getElementById('nav').innerHTML = GOI.nav('tentang.html');
 document.getElementById('footer').innerHTML = GOI.footer;
 </script>
-<script src="assets/pwa.js"></script>
 </body>
 </html>
