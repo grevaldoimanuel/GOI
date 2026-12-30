@@ -87,7 +87,8 @@ const GOI = (() => {
     const j = hymnText(h, day);
     const T = trHari();
     const tr = (!j.id && T && T.h) ? T.h[kunciKidung(h)] : null;
-    const judul = (tr && tr.t) || h.title || (h.kind === 'troparion' ? 'Apolitikion / Troparion' : h.kind === 'kontakion' ? 'Kontakion' : h.kind);
+    const mentah = (tr && tr.t) || h.title || '';
+    const judul = String(mentah).replace(/^\s*\d+\)\s*/, '').trim() || (h.kind === 'troparion' ? 'Apolitikion / Troparion' : h.kind === 'kontakion' ? 'Kontakion' : h.kind);
     const teks = (tr && tr.b) ? tr.b : j.text;
     const nada = h.tone ? '<span class="lencana">Irama ' + h.tone + '</span>' : '';
     const kurasi = location.search.includes('kurasi=1');
