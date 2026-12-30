@@ -118,6 +118,8 @@ const GOI = (() => {
       if (h.kind === 'kontakion' && h.origin === 'octoechos' && K.kontakion[day.tone])
         return {text: K.kontakion[day.tone], id: true};
     }
+    const kk = kunciKidung(h);
+    if (T.hymns && T.hymns[kk]) return {text: T.hymns[kk], id: true};
     return {text: h.body || '', id: false};
   }
   
@@ -128,7 +130,9 @@ const GOI = (() => {
     const judul = (tr && tr.t) || h.title || (h.kind === 'troparion' ? 'Apolitikion / Troparion' : h.kind === 'kontakion' ? 'Kontakion' : h.kind);
     const teks = (tr && tr.b) ? tr.b : j.text;
     const nada = h.tone ? `<span class="lencana">Irama ${h.tone}</span>` : '';
-    const ket = (j.id || tr) ? '' : '<div class="inggris">Teks bahasa Inggris dari sumber; terjemahan otomatis muncul setelah workflow Terjemah Otomatis berjalan.</div>';
+    const kurasi = location.search.includes('kurasi=1');
+    const kunci = kurasi ? `<div class="inggris">kunci kurasi: ${esc(kunciKidung(h))}${h.slug ? ' &middot; slug: ' + esc(h.slug) : ''}</div>` : '';
+    const ket = (j.id || tr) ? kunci : kunci + '<div class="inggris">Teks bahasa Inggris dari sumber; terjemahan otomatis muncul setelah workflow Terjemah Otomatis berjalan.</div>';
     return `<h3>${esc(judul)} ${nada}</h3><div class="teks">${esc(teks)}</div>${ket}`;
   }
   
