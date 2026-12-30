@@ -1,7 +1,8 @@
-/* Terjemahan manual (kurasi) GOI.
+/* Terjemahan manual (kurasi) GOI — Batch 2.
    Lapisan ini MENANG atas terjemahan otomatis (data/tr/) dan atas teks Inggris.
    Kunci hymns: slug API, atau kunci bentuk "kind|origin|title" untuk kidung Oktoechos tanpa slug.
-   Tambahkan entri baru di bawah ini tanpa mengubah kode lain. */
+   feastHymns: kidung buku GOI untuk hari raya; dipakai otomatis bila hari memuat raya tersebut.
+   readings: kunci = canonical_range dari API. */
 const TERJ = {
   feasts: {
     pascha: {title: 'Paskah — Kebangkitan Kristus'},
@@ -16,7 +17,15 @@ const TERJ = {
     dormition: {title: 'Wafatnya Sang Theotokos'},
     'exaltation-cross': {title: 'Peninggian Salib Kudus'},
     'entry-theotokos': {title: 'Masuknya Theotokos ke Bait Allah'},
-    'nativity-theotokos': {title: 'Kelahiran Sang Theotokos'}
+    'nativity-theotokos': {title: 'Kelahiran Sang Theotokos'},
+    'lazarus-saturday': {title: 'Sabtu Lazarus'},
+    'clean-monday': {title: 'Senin Bersih — Awal Puasa Agung Catur Dasa'},
+    'holy-thursday': {title: 'Kamis Kudus'},
+    'holy-friday': {title: 'Jumat Kudus'},
+    'holy-saturday': {title: 'Sabtu Kudus'},
+    'all-saints': {title: 'Minggu Semua Orang Kudus'},
+    circumcision: {title: 'Sunat Tuhan'},
+    'peter-and-paul': {title: 'Rasul Petrus dan Paulus'}
   },
   hymns: {
     /* Oktoechos — Rabu (Salib), kunci menurut judul API, nada tetap */
@@ -25,6 +34,17 @@ const TERJ = {
     /* Menaion — Nabi Daniel dan Tiga Pemuda (17 Desember Julian) */
     'the-holy-prophet-daniel-and-the-three-children-ananias-azarias-and-misael-troparion': `Agunglah karya iman! Di dalam sumber api, seperti di air yang menyegarkan, ketiga pemuda kudus bersukacita; dan Nabi Daniel terbukti menjadi gembala singa-singa seperti terhadap domba. Oleh doa mereka, ya Kristus Allah, selamatkanlah jiwa kami.`,
     'the-holy-prophet-daniel-and-the-three-children-ananias-azarias-and-misael-kontakion': `Diterangi oleh Roh, hatimu yang murni menjadi wadah nubuat yang sangat mulia: sebab engkau melihat perkara yang jauh seolah-olah hadir di depan mata, dan ketika dilemparkan ke dalam lubang, engkau menjinakkan singa-singa. Karena itu kami menghormatimu, ya Nabi Daniel yang terberkati dan mulia.`
+  },
+  feastHymns: {
+    nativity: {
+      troparion: `Melalui kelahiran-Mu, ya Kristus, Allah kami, terang pengetahuan-Mu telah menyinari dunia! Dan oleh sebuah bintang, mereka yang menyembah bintang, diajarkan untuk menyembah-Mu, Sang Surya Kebenaran, dan mengenal Engkau, Sang Timur dari tempat tinggi. Ya Tuhan, kemuliaan bagi-Mu!`,
+      kontakion: `Hari ini Sang Perawan memberi kelahiran secara nyata kepada Yang Tak Kelihatan, dan bumi mempersembahkan sebuah gua bagi Yang Tak Terhampiri. Para malaikat dan para gembala memuliakan Dia; Orang Majus berjalan bersama sebuah bintang, karena Anak yang baru lahir demi kita, Allah yang kekal.`
+    }
+  },
+  readings: {
+    'JAS 1:1-1:18': 'Rabu pekan ke-31 setelah Pentakosta',
+    'MRK 8:30-8:34': 'Rabu pekan ke-31 setelah Pentakosta',
+    'HEB 11:33-12:2': 'Nabi Daniel dan Tiga Orang Muda'
   },
   saints: {
     'dionysius-of-zakynthos': {
