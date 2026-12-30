@@ -1,0 +1,35 @@
+name: Terjemah Otomatis
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 1 1,7 *'
+permissions:
+  contents: write
+concurrency:
+  group: terjemah-otomatis
+  cancel-in-progress: false
+jobs:
+  terjemah:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil repositori (mendukung SHA-256)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git clone --depth 1 --branch "$GITHUB_REF_NAME" \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Terjemahkan data harian
+        run: node scripts/terjemah.mjs
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+      - name: Simpan hasil ke repositori
+        run: |
+          git add data/tr
+          git diff --cached --quiet || git commit -m "Terjemahan otomatis diperbarui"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin HEAD:"$GITHUB_REF_NAME"
