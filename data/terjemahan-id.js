@@ -1,4 +1,4 @@
-/* Terjemahan manual (kurasi) GOI — Batch 7.
+/* Terjemahan manual (kurasi) GOI — Batch 8.
    Lapisan ini MENANG atas terjemahan otomatis (data/tr/) dan atas teks Inggris.
    Kunci hymns: slug API, atau kunci bentuk "kind|origin|title" untuk kidung Oktoechos tanpa slug.
    saintHymns: kidung origin "saint", dikunci per slug orang kudus (h.saint_slug).
@@ -10,11 +10,9 @@
      - nativity   : kutipan teks buku GOI (lampiran Natal, Senja Agung, Purna Bujana).
      - theophany  : terjemahan kurasi dari teks Inggris yang Kakak kirim (lampiran tak memuat Teofani).
      - basil      : kurasi dari redaksi kalender Serbia (crkvenikalendar) yang tampil di API.
-     - john       : troparion = kurasi dari redaksi API "In the memory of the righteous"
-                    (terverifikasi screenshot 20 Jan 2027). kontakion BELUM diisi: teks mesin
-                    kacau dan teks Inggris belum tersedia; menunggu Kakak kirim teks Inggris
-                    (saran: buka santo.html?slug=john-the-baptist&date=2027-01-20 dan salin
-                    kedua teks Inggris di sana). */
+     - john       : troparion DAN kontakion kini terverifikasi terhadap teks Inggris API
+                    (dikirim 2027-01-20 dari santo.html). Batch 7 pernah keliru pada troparion
+                    (mengarang frasa dari redaksi lain); batch 8 memperbaikinya setia pada API. */
 const TERJ = {
   feasts: {
     pascha: {title: 'Paskah — Kebangkitan Kristus'},
@@ -46,10 +44,10 @@ const TERJ = {
     'the-holy-prophet-daniel-and-the-three-children-ananias-azarias-and-misael-kontakion': `Diterangi oleh Roh, hatimu yang murni menjadi wadah nubuat yang sangat mulia: sebab engkau melihat perkara yang jauh seolah-olah hadir di depan mata, dan ketika dilemparkan ke dalam lubang, engkau menjinakkan singa-singa. Karena itu kami menghormatimu, ya Nabi Daniel yang terberkati dan mulia.`,
     /* Guru Jagad Agung Basilius Agung — Troparion (Irama 1). Kurasi dari redaksi kalender Serbia yang tampil di API. */
     'basil-the-great-troparion': `Telah tersebar ke seluruh bumi pemberitaan-Mu, yang secara ilahi mengajarkan firman melalui suara-Mu; sebab engkau telah menjelaskan hakikat segala yang diciptakan, dan telah memuliakan kelakuan manusia. Wahai imamat kerajaan, bapa yang terhormat, mohonlah kepada Kristus Allah, agar jiwa-jiwa kami diselamatkan.`,
-    /* Y.K. Yohanes Pembaptis — Troparion (Irama 2). Kurasi dari redaksi API "In the memory of the righteous" (terverifikasi screenshot 20 Jan 2027). */
-    'john-the-baptist-troparion': `Dalam kenangan akan orang-orang benar terdapat pujian, tetapi kepadamu, ya Perintis, layak dipersembahkan anugerah-anugerah dari Tuhan; sebab engkau dianggap layak untuk memuliakan, di antara mereka yang lahir dari perempuan, Dia yang telah engkau beritakan; dan setelah menderita dengan penuh sukacita demi kebenaran, engkau memberitakan kepada mereka yang di dalam Hades, Allah yang telah menyatakan diri-Nya dalam daging, yang menghapus dosa dunia, dan mengaruniakan rahmat yang besar kepada kita.`
-    /* Kontakion Yohanes Pembaptis SENGAJA tidak ada di sini: teks mesin kacau dan teks Inggris belum tersedia.
-       Mengisinya dari ingatan akan menimpa redaksi API dengan teks asing. Menunggu teks Inggris dari Kakak. */
+    /* Y.K. Yohanes Pembaptis — Troparion (Irama 2). Terverifikasi teks Inggris API 2027-01-20. */
+    'john-the-baptist-troparion': `Dalam kenangan akan orang-orang benar dirayakan dengan kidung pujian, tetapi kesaksian Tuhan sudah cukup bagimu, ya Perintis. Engkau dinyatakan sungguh sebagai yang paling terhormat di antara para nabi, sebab engkau dianggap layak membaptis di aliran Yordan Dia yang mereka nubuatkan. Maka, setelah menderita demi kebenaran dengan penuh sukacita, engkau memberitakan kepada mereka yang di dalam Hades, Allah yang telah menampakkan diri dalam daging, yang menghapus dosa dunia, dan mengaruniakan rahmat yang besar kepada kita.`,
+    /* Y.K. Yohanes Pembaptis — Kontakion (Irama 3). Terverifikasi teks Inggris API 2027-01-20. */
+    'john-the-baptist-kontakion': `Sungai Yordan gemetar dan surut, dipenuhi ketakutan akan kedatangan-Mu dalam daging, sementara Yohanes mundur dengan gentar ketika ia menggenapi pelayanan seorang nabi. Barisan para malaikat tertakjub, ketika mereka memandang Engkau dalam daging dibaptis di aliran-air. Dan kami, yang tadinya dalam kegelapan, dipenuhi terang seraya memuji Engkau, yang telah menampakkan diri untuk menerangi semua.`
   },
   saintHymns: {
     'our-holy-mother-the-martyr-eugenia-and-those-with-her': {
@@ -143,8 +141,8 @@ const TERJ = {
     },
     'john-the-baptist': {
       name: 'Y.K. Yohanes Pembaptis',
-      troparion: `Dalam kenangan akan orang-orang benar terdapat pujian, tetapi kepadamu, ya Perintis, layak dipersembahkan anugerah-anugerah dari Tuhan; sebab engkau dianggap layak untuk memuliakan, di antara mereka yang lahir dari perempuan, Dia yang telah engkau beritakan; dan setelah menderita dengan penuh sukacita demi kebenaran, engkau memberitakan kepada mereka yang di dalam Hades, Allah yang telah menyatakan diri-Nya dalam daging, yang menghapus dosa dunia, dan mengaruniakan rahmat yang besar kepada kita.`
-      /* kontakion: BELUM diisi. Menunggu teks Inggris dari Kakak (santo.html?slug=john-the-baptist). */
+      troparion: `Dalam kenangan akan orang-orang benar dirayakan dengan kidung pujian, tetapi kesaksian Tuhan sudah cukup bagimu, ya Perintis. Engkau dinyatakan sungguh sebagai yang paling terhormat di antara para nabi, sebab engkau dianggap layak membaptis di aliran Yordan Dia yang mereka nubuatkan. Maka, setelah menderita demi kebenaran dengan penuh sukacita, engkau memberitakan kepada mereka yang di dalam Hades, Allah yang telah menampakkan diri dalam daging, yang menghapus dosa dunia, dan mengaruniakan rahmat yang besar kepada kita.`,
+      kontakion: `Sungai Yordan gemetar dan surut, dipenuhi ketakutan akan kedatangan-Mu dalam daging, sementara Yohanes mundur dengan gentar ketika ia menggenapi pelayanan seorang nabi. Barisan para malaikat tertakjub, ketika mereka memandang Engkau dalam daging dibaptis di aliran-air. Dan kami, yang tadinya dalam kegelapan, dipenuhi terang seraya memuji Engkau, yang telah menampakkan diri untuk menerangi semua.`
     },
     'athanasius-of-attalia': {
       name: 'Athanasios dari Attalia'
