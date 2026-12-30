@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orang Kudus — GOI</title>
+<link rel="icon" type="image/jpeg" href="assets/logo-goi.jpg">
 <link rel="apple-touch-icon" href="assets/logo-goi.jpg">
 <link rel="manifest" href="/GOI/manifest.json">
 <meta name="theme-color" content="#1d2430">
@@ -18,34 +20,39 @@
 <script src="data/terjemahan-id.js"></script>
 <script src="assets/tr.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/tema.js"></script>
+<script src="assets/pwa.js"></script>
 <script>
 document.getElementById('nav').innerHTML = GOI.nav('');
 document.getElementById('footer').innerHTML = GOI.footer;
 (async () => {
   const slug = GOI.qs('slug');
-  const tgl = GOI.qs('date') || GOI.todayISO();
-  const bund = await TR.hari(tgl);
-  const tr = bund && bund.s && bund.s[slug] ? bund.s[slug] : null;
   const isi = document.getElementById('isi');
-  if (!slug) { isi.innerHTML = '<p>Pilih orang kudus dari Beranda atau Kalender.</p>'; return; }
+  if (!slug) { isi.innerHTML = '<div class="kartu"><p>Pilih orang kudus dari Beranda atau Kalender.</p></div>'; return; }
+  const tgl = GOI.qs('date') || GOI.todayISO();
   try {
+    const bund = (typeof TR !== 'undefined') ? await TR.hari(tgl) : null;
+    const tr = bund && bund.s && bund.s[slug] ? bund.s[slug] : null;
     const st = await GOI.api('/saints/' + slug, {lang:'en'});
-    const T = (TERJ.saints && TERJ.saints[slug]) || {};
-    const nama = (TERJ.saints && TERJ.saints[slug] && TERJ.saints[slug].name) || (tr && tr.n) || st.name;
-    const tgl = (st.commemorations || []).map(c => `${c.day}/${c.month} (kalender gereja)`).join(', ');
+    const T = (typeof TERJ !== 'undefined' && TERJ.saints && TERJ.saints[slug]) ? TERJ.saints[slug] : {};
+    const nama = T.name || (tr && tr.n) || st.name;
+    const pangkat = (tr && tr.r) || st.rank_label || '';
+    const tglp = (st.commemorations || []).map(c => `${c.day}/${c.month} (kalender gereja)`).join(', ');
+    let sinak = '';
+    if (T.ringkasan) sinak = '<h3>Sinaksarion (Indonesia)</h3>' + GOI.md(T.ringkasan);
+    else if (tr && tr.l) sinak = '<h3>Sinaksarion (terjemahan otomatis)</h3>' + GOI.md(tr.l);
+    else if (st.life) sinak = '<h3>Riwayat (bahasa Inggris)</h3>' + GOI.md(st.life);
     isi.innerHTML = `<div class="kartu"><h2>${GOI.esc(nama)}</h2>
-      ${st.rank_label ? `<span class="lencana">${GOI.esc(((tr && tr.r) || st.rank_label))}</span>` : ''}
+      ${pangkat ? `<span class="lencana">${GOI.esc(pangkat)}</span>` : ''}
       ${st.icon_url ? `<p><img src="${st.icon_url}" alt="" style="max-width:220px;border-radius:8px"></p>` : ''}
-      <div class="teks"><b>Peringatan:</b> ${GOI.esc(tgl)}</div>
-      ${T.ringkasan ? '<h3>Sinaksarion (Indonesia)</h3>' + GOI.md(T.ringkasan) : ''}
-            ${tr && tr.l ? '<h3>Sinaksarion (terjemahan otomatis)</h3>' + GOI.md(tr.l) : (st.life ? '<h3>Riwayat (bahasa Inggris)</h3>' + GOI.md(st.life) : '')}
+      <div class="teks"><b>Peringatan:</b> ${GOI.esc(tglp)}</div>
+      ${sinak}
       ${st.troparion ? '<h3>Troparion</h3><div class="teks">' + GOI.esc(st.troparion) + '</div>' : ''}
       ${st.kontakion ? '<h3>Kontakion</h3><div class="teks">' + GOI.esc(st.kontakion) + '</div>' : ''}
       <p><a class="tombol" target="_blank" rel="noopener" href="https://www.google.com/search?q=site%3Agerejaorthodox.id+${encodeURIComponent(nama)}">Cari sinaksarion Indonesia di gerejaorthodox.id</a></p>
       ${st.source ? `<div class="inggris">Sumber: ${GOI.esc(st.source.title)}</div>` : ''}</div>`;
-  } catch (e) { isi.innerHTML = '<p class="muat">Data orang kudus tidak ditemukan.</p>'; }
+  } catch (e) { isi.innerHTML = '<div class="kartu"><p class="muat">Data orang kudus tidak ditemukan.</p></div>'; }
 })();
 </script>
-<script src="assets/pwa.js"></script>
 </body>
 </html>
