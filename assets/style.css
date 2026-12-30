@@ -90,3 +90,112 @@ summary{cursor:pointer;color:var(--merah);font-weight:bold}
 
 .baris-baca{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
 .pilih-sumber{font-size:14px;padding:6px 8px}
+
+/* =========================================
+   MODE GELAP (DARK MODE)
+   ========================================= */
+
+/* Otomatis aktif jika pengaturan perangkat adalah Dark Mode */
+@media (prefers-color-scheme: dark) {
+    body:not([data-theme="light"]) { background: #181a1b; color: #e8e6e3; }
+    body:not([data-theme="light"]) header { background: #0e0f10; }
+    body:not([data-theme="light"]) nav { background: #141516; }
+    body:not([data-theme="light"]) .kartu { background: #202224; border-color: #333638; color: #e8e6e3; box-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+    body:not([data-theme="light"]) .kartu h2 { color: #f0ece2; border-bottom-color: #d4af37; }
+    body:not([data-theme="light"]) .kartu h3 { color: #e07a5f; }
+    body:not([data-theme="light"]) .rubrik { color: #a8a9ab; }
+    body:not([data-theme="light"]) .peran { color: #e07a5f; }
+    body:not([data-theme="light"]) .lencana { background: #2a2d30; color: #d4af37; }
+    body:not([data-theme="light"]) .lencana.raya { background: #6b1e1e; color: #fff; }
+    body:not([data-theme="light"]) .lencana.puasa { background: #2d4a2d; color: #fff; }
+    body:not([data-theme="light"]) .menu a { background: #202224; border-color: #333638; color: #e8e6e3; }
+    body:not([data-theme="light"]) .menu a:hover { border-color: #d4af37; }
+    body:not([data-theme="light"]) .grid-kal .kepala { color: #e8e6e3; }
+    body:not([data-theme="light"]) .sel { background: #202224; border-color: #333638; color: #e8e6e3; }
+    body:not([data-theme="light"]) .sel.raya { background: #3a1a1a; border-color: #6b1e1e; }
+    body:not([data-theme="light"]) .sel.puasa { background: #1a2a1a; }
+    body:not([data-theme="light"]) .sel.ini { outline-color: #d4af37; }
+    body:not([data-theme="light"]) select,
+    body:not([data-theme="light"]) input[type=date] { background: #202224; color: #e8e6e3; border-color: #444; }
+    body:not([data-theme="light"]) button { background: #2a2d30; color: #e8e6e3; }
+    body:not([data-theme="light"]) button:hover,
+    body:not([data-theme="light"]) nav a:hover,
+    body:not([data-theme="light"]) nav a.aktif { background: #d4af37; color: #111; }
+    body:not([data-theme="light"]) .catatan { background: #26221a; border-left-color: #d4af37; color: #e8e6e3; }
+    body:not([data-theme="light"]) .inggris { color: #a8a9ab; }
+    body:not([data-theme="light"]) .santo { border-top-color: #333; }
+    body:not([data-theme="light"]) footer { background: #0e0f10; color: #a8a9ab; }
+    body:not([data-theme="light"]) footer a { color: #d4af37; }
+    body:not([data-theme="light"]) .isi-ayat { background: #202224; border-color: #333; }
+    body:not([data-theme="light"]) .catatan-ayat { background: #26221a; border-left-color: #d4af37; }
+    body:not([data-theme="light"]) .tombol-ayat { background: #6b1e1e; }
+    body:not([data-theme="light"]) .tombol-ayat:hover { background: #d4af37; color: #111; }
+    body:not([data-theme="light"]) a.tombol { background: #2a2d30; color: #e8e6e3; }
+    body:not([data-theme="light"]) a.tombol:hover { background: #d4af37; color: #111; }
+}
+
+/* Override manual: Memaksa Mode Gelap jika user menekan tombol */
+body[data-theme="dark"] { background: #181a1b; color: #e8e6e3; }
+body[data-theme="dark"] header { background: #0e0f10; }
+body[data-theme="dark"] nav { background: #141516; }
+body[data-theme="dark"] .kartu { background: #202224; border-color: #333638; color: #e8e6e3; box-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+body[data-theme="dark"] .kartu h2 { color: #f0ece2; border-bottom-color: #d4af37; }
+body[data-theme="dark"] .kartu h3 { color: #e07a5f; }
+body[data-theme="dark"] .rubrik { color: #a8a9ab; }
+body[data-theme="dark"] .peran { color: #e07a5f; }
+body[data-theme="dark"] .lencana { background: #2a2d30; color: #d4af37; }
+body[data-theme="dark"] .lencana.raya { background: #6b1e1e; color: #fff; }
+body[data-theme="dark"] .lencana.puasa { background: #2d4a2d; color: #fff; }
+body[data-theme="dark"] .menu a { background: #202224; border-color: #333638; color: #e8e6e3; }
+body[data-theme="dark"] .menu a:hover { border-color: #d4af37; }
+body[data-theme="dark"] .grid-kal .kepala { color: #e8e6e3; }
+body[data-theme="dark"] .sel { background: #202224; border-color: #333638; color: #e8e6e3; }
+body[data-theme="dark"] .sel.raya { background: #3a1a1a; border-color: #6b1e1e; }
+body[data-theme="dark"] .sel.puasa { background: #1a2a1a; }
+body[data-theme="dark"] .sel.ini { outline-color: #d4af37; }
+body[data-theme="dark"] select,
+body[data-theme="dark"] input[type=date] { background: #202224; color: #e8e6e3; border-color: #444; }
+body[data-theme="dark"] button { background: #2a2d30; color: #e8e6e3; }
+body[data-theme="dark"] button:hover,
+body[data-theme="dark"] nav a:hover,
+body[data-theme="dark"] nav a.aktif { background: #d4af37; color: #111; }
+body[data-theme="dark"] .catatan { background: #26221a; border-left-color: #d4af37; color: #e8e6e3; }
+body[data-theme="dark"] .inggris { color: #a8a9ab; }
+body[data-theme="dark"] .santo { border-top-color: #333; }
+body[data-theme="dark"] footer { background: #0e0f10; color: #a8a9ab; }
+body[data-theme="dark"] footer a { color: #d4af37; }
+body[data-theme="dark"] .isi-ayat { background: #202224; border-color: #333; }
+body[data-theme="dark"] .catatan-ayat { background: #26221a; border-left-color: #d4af37; }
+body[data-theme="dark"] .tombol-ayat { background: #6b1e1e; }
+body[data-theme="dark"] .tombol-ayat:hover { background: #d4af37; color: #111; }
+body[data-theme="dark"] a.tombol { background: #2a2d30; color: #e8e6e3; }
+body[data-theme="dark"] a.tombol:hover { background: #d4af37; color: #111; }
+
+/* Tombol Toggle Tema */
+#tombol-tema {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: 2px solid #d4af37;
+    background: #1d2430;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+#tombol-tema:hover {
+    background: #d4af37;
+    color: #111;
+}
+@media (prefers-color-scheme: dark) {
+    body:not([data-theme="light"]) #tombol-tema {
+        background: #2a2d30;
+        color: #e8e6e3;
+    }
+}
