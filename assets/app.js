@@ -134,6 +134,8 @@ const GOI = (() => {
     const nada = h.tone ? `<span class="lencana">Irama ${h.tone}</span>` : '';
     const kurasi = location.search.includes('kurasi=1');
     const kunci = kurasi ? `<div class="inggris">kunci kurasi: ${esc(kunciKidung(h))}${h.slug ? ' &middot; slug: ' + esc(h.slug) : ''}</div>` : '';
+    const kurasi = location.search.includes('kurasi=1');
+    const kunci = kurasi ? `<div class="inggris">kunci kurasi: ${esc(kunciKidung(h))}${h.slug ? ' &middot; slug: ' + esc(h.slug) : ''}</div>` : '';
     const ket = (j.id || tr) ? kunci : kunci + '<div class="inggris">Teks bahasa Inggris dari sumber; terjemahan otomatis muncul setelah workflow Terjemah Otomatis berjalan.</div>';
     return `<h3>${esc(judul)} ${nada}</h3><div class="teks">${esc(teks)}</div>${ket}`;
   }
