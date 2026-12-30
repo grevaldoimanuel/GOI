@@ -73,6 +73,14 @@ const GOI = (() => {
         if (milik) return {text: fh[h.kind], id: true};
       }
     }
+    if (T.feastHymns && day) {
+      for (const f of (day.feasts || [])) {
+        const fh = T.feastHymns[f];
+        if (!fh || !fh[h.kind]) continue;
+        const milik = (h.feast_slug === f) || (h.slug && h.slug.indexOf(f + '-') === 0);
+        if (milik) return {text: fh[h.kind], id: true};
+      }
+    }
     if (K && day && day.weekday === 0 && day.tone) {
       if (h.kind === 'troparion' && h.origin === 'octoechos' && K.apolitikion[day.tone])
         return {text: K.apolitikion[day.tone] + '\n\nKemuliaan bagi Sang Bapa, dan Sang Putra, serta Sang Roh Kudus, sekarang dan selalu, serta sepanjang segala abad. Amin.\n\nTheotokion:\n' + K.teotokion[day.tone], id: true};
@@ -88,10 +96,10 @@ const GOI = (() => {
     const judul = (tr && tr.t) || h.title || (h.kind === 'troparion' ? 'Apolitikion / Troparion' : h.kind === 'kontakion' ? 'Kontakion' : h.kind);
     const teks = (tr && tr.b) ? tr.b : j.text;
     const nada = h.tone ? '<span class="lencana">Irama ' + h.tone + '</span>' : '';
-    const ket = (j.id || tr) ? '' : '<div class="inggris">Teks bahasa Inggris dari sumber; terjemahan otomatis muncul setelah workflow Terjemah Otomatis selesai.</div>';
     const kurasi = location.search.includes('kurasi=1');
     const kk2 = kunciKidung(h);
-    const kunci = kurasi ? `<div class="inggris kunci-kurasi" data-kunci="${esc(kk2)}">kunci kurasi: ${esc(kk2)}${h.slug ? ' &middot; slug: ' + esc(h.slug) : ''}</div>` : '';
+    const kunci = kurasi ? '<div class="inggris kunci-kurasi" data-kunci="' + esc(kk2) + '">kunci kurasi: ' + esc(kk2) + (h.slug ? ' &middot; slug: ' + esc(h.slug) : '') + '</div>' : '';
+    const ket = (j.id || tr) ? kunci : kunci + '<div class="inggris">Teks bahasa Inggris dari sumber; terjemahan otomatis muncul setelah workflow Terjemah Otomatis selesai.</div>';
     return '<h3>' + esc(judul) + ' ' + nada + '</h3><div class="teks">' + esc(teks) + '</div>' + ket;
   }
   function renderHymns(mount, hymns, day, kind) {
@@ -202,6 +210,31 @@ const GOI = (() => {
       '<div class="tautan">' + items.map(it => '<a href="' + it[0] + '" class="' + (it[0] === aktif ? 'aktif' : '') + '">' + it[1] + '</a>').join('') + '</div></nav>';
   }
   const footer = '<footer>Teks liturgi Indonesia: terjemahan Archimandrit Romo Daniel B.D. Byantoro, sebagaimana diterbitkan <a href="https://gerejaorthodox.id/" target="_blank" rel="noopener">gerejaorthodox.id</a>. Data harian: <a href="https://orthodoxatlas.org/" target="_blank" rel="noopener">Orthodox Atlas API</a> (Ponomar Project, Orthocal, OrthodoxWiki). Teks Alkitab TB: &copy; Lembaga Alkitab Indonesia, via cermin bolls.life. Terjemahan otomatis: DeepL.</footer>';
+  /* Alat bantu kurasi: tombol salin semua kunci, hanya aktif dengan ?kurasi=1 */
+  if (location.search.includes('kurasi=1')) {
+    const pasangTombol = () => {
+      if (document.getElementById('salin-kunci')) return;
+      const b = document.createElement('button');
+      b.id = 'salin-kunci'; b.type = 'button';
+      b.textContent = 'Salin semua kunci hari ini';
+      b.style.cssText = 'position:fixed;bottom:24px;left:24px;z-index:9999;padding:10px 16px;border:none;border-radius:24px;background:#8b1e1e;color:#fff;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)';
+      b.onclick = () => {
+        const baris = [];
+        document.querySelectorAll('.kunci-kurasi').forEach(d => baris.push('HYMN\t' + d.dataset.kunci));
+        document.querySelectorAll('a[href*="santo.html?slug="]').forEach(a => {
+          const m = a.getAttribute('href').match(/slug=([^&]+)/);
+          if (m) baris.push('SAINT\t' + decodeURIComponent(m[1]));
+        });
+        const teks = baris.join('\n') || '(tidak ada kunci pada halaman ini)';
+        (navigator.clipboard ? navigator.clipboard.writeText(teks) : Promise.reject())
+          .then(() => { b.textContent = 'Tersalin (' + baris.length + ' kunci)'; })
+          .catch(() => { prompt('Salin manual:', teks); });
+      };
+      document.body.appendChild(b);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pasangTombol);
+    else setTimeout(pasangTombol, 800);
+  }
   /* Alat bantu kurasi: tombol salin semua kunci, hanya aktif dengan ?kurasi=1 */
   if (location.search.includes('kurasi=1')) {
     const pasangTombol = () => {
