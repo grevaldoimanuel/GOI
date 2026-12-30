@@ -35,7 +35,8 @@ document.getElementById('tanggal').value = GOI.todayISO();
 async function daftar() {
   const t = document.getElementById('jenis').value;
   const r = await GOI.api('/documents', {type:t, lang:'en', limit:500});
-  jenis.innerHTML = r.data.map(d => `<option value="${d.slug}">${GOI.esc(d.title)}</option>`).join('');
+  window.__TRP = window.__TRP || await TR.pustaka();
+  jenis.innerHTML = r.data.map(d => `<option value="${d.slug}">${GOI.esc((window.__TRP && __TRP[d.slug] && __TRP[d.slug].t) || d.title)}</option>`).join('');
 }
 async function buka() {
   const t = document.getElementById('jenis').value, slug = jenis.value, date = document.getElementById('tanggal').value;
@@ -45,7 +46,7 @@ async function buka() {
     let doc;
     if (t === 'service') doc = await GOI.api(`/day/${date}/services/${slug}`, {system:GOI.SYS, jurisdiction:GOI.JUR, lang:'en'});
     else doc = await GOI.api(`/documents/${t}/${slug}`, {lang:'en'});
-    const out = [`<div class="kartu"><h2>${GOI.esc(doc.title)}</h2>${doc.description ? GOI.md(doc.description) : ''}<div class="inggris">Bahasa Inggris; bagian harian terisi otomatis untuk tanggal ${GOI.fmt(date)}.</div></div>`];
+    const out = [`<div class="kartu"><h2>${GOI.esc((window.__TRP && __TRP[slug] && __TRP[slug].t) || doc.title)}</h2>${GOI.md((window.__TRP && __TRP[slug] && __TRP[slug].d) || doc.description || '')}<div class="inggris">Bahasa Inggris; bagian harian terisi otomatis untuk tanggal ${GOI.fmt(date)}.</div></div>`];
     for (const s of (doc.sections || [])) {
       let b = `<div class="kartu">${s.title ? '<h2>' + GOI.esc(s.title) + '</h2>' : ''}${s.body ? GOI.md(s.body) : ''}`;
       for (const h of (s.hymns || [])) b += `<h3>${GOI.esc(h.title || h.kind)}${h.tone ? ' (Irama ' + h.tone + ')' : ''}</h3><div class="teks">${GOI.esc(h.body)}</div>`;
